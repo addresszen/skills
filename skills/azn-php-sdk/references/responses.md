@@ -56,11 +56,11 @@ if ($result instanceof UsaVerifyMatch && $result->match instanceof UsaCassVerifi
 
 ## New API values
 
-Your integration keeps working. Fields with a fixed set of values, such as `dpv` on a CASS match or `result` on an email, are typed as that set for PHPStan and your IDE, but the SDK does not check them at runtime. A value added to the API after your SDK version arrives as a plain string, so compare against the values you handle and fall through for the rest. A field the API adds does not break the response either, but it is left out of the object, `toArray()` and array access until an SDK version that knows it. The exception is `native`: a record from an unknown dataset is kept whole, as an array.
+Your integration keeps working. Fields with a fixed set of values, such as `dpv` on a CASS match or `result` on an email, are typed as that set for PHPStan and your IDE, but the SDK does not check them at runtime. A value added to the API after your SDK version arrives as a plain string, so compare against the values you handle and fall through for the rest. A field the API adds is left out of the object, `toArray()` and array access until an SDK version that knows it. The exception is `native`: a record from an unknown dataset is kept whole, as an array.
 
 ## Missing fields
 
-A missing optional field is `null`, and `toArray()` leaves it out. A missing required field throws `MissingResponseField`, which names the field. That means the API and the SDK disagree, so report it to support. See [errors](https://docs.addresszen.com/docs/sdks/php/errors).
+Reading a response never throws. A field the API leaves out or sends as `null` is `null`, or an empty array for a list, whatever its type says. A scalar of another type is converted when nothing is lost, as PHP itself does: `2.0` or `"2"` for an integer, `5` for a string. `2.5` for an integer stays as sent. Any other value of the wrong type is passed through as sent, so the declared types describe the API as documented, not a runtime guarantee.
 
 ## Native records
 

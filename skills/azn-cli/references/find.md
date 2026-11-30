@@ -10,7 +10,7 @@ Address autocomplete in two steps. `find` returns suggestions and spends no look
 
 | Flag | Description |
 |---|---|
-| `--country <iso3>` | Search one country, by ISO-3 code (for example USA) |
+| `--country <iso3>` | Search one country, by ISO-3 code (for example USA, CAN). Defaults to USA. A value that is not three letters, such as `CA`, fails with `invalid_input`; an unsupported three-letter code falls back to USA. [Supported Countries](https://docs.addresszen.com/docs/data/supported-countries) lists the codes |
 | `--limit <n>` | Maximum suggestions, 1 to 100 (default 10) |
 | `--filter <key=value>` | Return only suggestions that match. Repeatable |
 | `--bias <key=value>` | Rank matching suggestions first without excluding the rest. Repeatable |
@@ -65,13 +65,53 @@ See the [autocomplete API reference](https://docs.addresszen.com/docs/api/find-a
 }
 ```
 
+Ids contain `|`, so quote them in the shell.
+
 ## `azn resolve <id>`
 
 `GET /autocomplete/addresses/{id}/usa`. Costs a lookup.
 
-Returns the resolved address as `result`, in US format for addresses in any country. On a TTY, prints the address lines.
+Returns the resolved address as `result`, in US format for addresses in any country. On a TTY, prints the address lines. Trimmed output:
+
+```json
+{
+  "result": {
+    "line_1": "1600 Amphitheatre Pkwy",
+    "line_2": "",
+    "city": "Mountain View",
+    "state": "California",
+    "state_abbreviation": "CA",
+    "zip_code": "94043",
+    "plus_4_code": "1351",
+    "zip_plus_4_code": "94043-1351",
+    "last_line": "Mountain View CA 94043-1351",
+    "country": "United States",
+    "country_iso": "USA"
+  }
+}
+```
+
+Outside the US the same fields carry the local address. The full postal code is in `zip_plus_4_code`, `zip_code` and `plus_4_code` are empty, and `state` holds the province or region. The country's own record is under `result.native`, documented on each dataset page; for Canada it includes `civic_no`, `mail_postal_code`, `latitude` and `longitude`.
+
+```json
+{
+  "result": {
+    "line_1": "255 Bremner Blvd",
+    "city": "Toronto",
+    "state": "Ontario",
+    "state_abbreviation": "ON",
+    "zip_code": "",
+    "zip_plus_4_code": "M5V 3M9",
+    "country": "Canada",
+    "country_iso": "CAN",
+    "native": { "civic_no": "255", "mail_postal_code": "M5V3M9" }
+  }
+}
+```
 
 ## Agent pattern
+
+Check the top suggestion before you resolve it. When there is no exact match, `suggestions[0]` can be a different premise whose number starts with yours, such as unit 2905 for house 290. Compare the house number, or narrow with `--filter`, so you don't spend a lookup on the wrong address.
 
 ```bash
 # Narrow to a ZIP code, then resolve the top hit
