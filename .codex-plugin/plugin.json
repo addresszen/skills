@@ -2,7 +2,7 @@
   "name": "addresszen",
   "displayName": "AddressZen",
   "description": "Skills for integrating AddressZen APIs and widgets — address lookup, React address components, direct API integration, the TypeScript, Python, PHP and Ruby SDKs, and the CLI.",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "skills": "./skills/",
   "author": {
     "name": "AddressZen",

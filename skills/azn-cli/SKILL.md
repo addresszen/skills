@@ -88,7 +88,7 @@ Missing api_key → error code `missing_api_key`. Missing user_token on a comman
 | `azn verify` | Verify one US address, a file, or stdin |
 | `azn email` | Validate one email, a file, or stdin |
 | `azn phone` | Validate one phone number, a file, or stdin |
-| `azn find` / `resolve` | Autocomplete then resolve a suggestion id to a full address (paired; see `find.md`) |
+| `azn find` / `resolve` | Autocomplete with `--filter`, `--bias` and `--limit`, then resolve a suggestion id to a full address (paired; see `find.md`) |
 | `azn doctor` | Env + connectivity check |
 
 Read the matching reference file for flags and example output.
@@ -96,9 +96,10 @@ Read the matching reference file for flags and example output.
 ## Common Pitfalls
 
 - **`user_token` is separate from `api_key`.** `keys details`, `keys usage`, `keys logs`, `keys update`, and all `configs` writes require both.
-- **`verify`, `email`, and `phone` cost paid lookups.**
+- **`verify`, `email`, `phone` and `resolve` cost paid lookups.** `find` spends no lookup, but keys that autocomplete repeatedly without resolving are rate limited, then suspended: narrow with `--filter` rather than firing many queries.
+- **`--filter` / `--bias` keys are the API parameter names**, bias keys without `bias_`. A five digit ZIP is `postal_code_3`; `postal_code` is the full ZIP+4. An unknown key fails with `invalid_input` and lists the allowed keys in `details.allowed`.
 - **`verify` / `email` / `phone` batch mode emits CSV** unless `--json` is passed; a single query always emits JSON.
-- **`find` without a query in non-TTY errors.** Always pass a query when scripting.
+- **Parse errors are JSON.** A missing argument (`azn find` with no query) returns `missing_argument`; an unknown option or command returns `invalid_input`.
 - **`keys logs` emits raw CSV**, not JSON, and rejects `--json` / `-q` with `invalid_input`. Redirect to a file or pipe into your CSV tooling.
 - **Credentials file is `0600`.** If your umask is unusual, `azn auth login` may fail with `write_failed`.
 
@@ -118,8 +119,8 @@ azn phone "+12025550173" --carrier
 # Batch validate emails to a CSV
 cat emails.txt | azn email --stdin > emails.csv
 
-# Find a specific address and resolve it
-ID=$(azn find "1600 amphitheatre" | jq -r '.suggestions[0].id')
+# Find a specific address within a ZIP code and resolve it
+ID=$(azn find "1600 amphitheatre" --filter postal_code_3=94043 | jq -r '.suggestions[0].id')
 azn resolve "$ID"
 
 # Inspect a key
