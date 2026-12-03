@@ -1,7 +1,5 @@
 # `client.delete_config`
 
-Delete
-
 Permanently deletes a configuration object.
 
 ## Endpoint
@@ -22,8 +20,8 @@ def delete_config(key, config)
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `String` | yes | API Key |
-| `config` | `String` | yes | Configuration Name |
+| `key` | `String` | yes | The API Key. Begins `ak_`. |
+| `config` | `String` | yes | User-provided configuration object name. |
 
 ## Query Parameters
 
@@ -42,7 +40,7 @@ An HTTP error raises `AddressZen::ApiError` with the HTTP `status`, the API erro
 ```ruby title="delete-config.rb"
 require "addresszen"
 
-client = AddressZen::Client.new(api_key: "ak_test", management_key: "uk_test")
+client = AddressZen::Client.new(api_key: "ak_test", management_key: ENV.fetch("ADDRESSZEN_MANAGEMENT_KEY"))
 
 response = client.delete_config("ak_test", "woocommerce")
 

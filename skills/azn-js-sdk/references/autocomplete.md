@@ -11,7 +11,7 @@ const autocomplete = createAutocomplete({ client });
 
 const suggest = async (query: string, context: string) => {
   const hits = await autocomplete.find({ query, context });
-  if (!hits) return; // superseded by a newer find, or cancelled
+  if (!hits) return; // superseded by a newer find, or canceled
   const hit = hits[0];
   if (!hit) return; // no matches
   const address = await autocomplete.retrieve({ hit });
@@ -19,7 +19,7 @@ const suggest = async (query: string, context: string) => {
 };
 
 await suggest("123 Main St", "USA");
-await suggest("1425 James St", "CAN");
+await suggest("100 Queen St W, Toronto", "CAN");
 
 // Call when the input is removed or the component unmounts.
 autocomplete.cancel();

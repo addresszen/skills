@@ -40,6 +40,7 @@ The message and body can echo the address you sent, so treat them as personal da
 | `TransporterException` | The PSR-18 client could not complete the request: DNS, connection, TLS or timeout failure. The client's own exception is `getPrevious()` |
 | `UnserializableResponse` | A success response whose body is not a JSON object |
 | `MissingManagementKey` | A key, licensee or configuration operation on a client with no Management Key. Thrown before any request is sent |
+| `MissingHttpClient` | Creating a client found no PSR-18 client or PSR-17 factory. Install one, such as `guzzlehttp/guzzle`, or pass it with `withHttpClient()`. The discovery exception is `getPrevious()` |
 
 `AddressZen::client('')` and a factory with no API key throw `InvalidArgumentException`.
 
@@ -61,6 +62,6 @@ try {
 
 The SDK never retries. A timed-out request may still have been processed and charged, so retries are left to you. Retry an `ApiException` with status `429` or `5xx`, and a `TransporterException`, with a bounded number of attempts.
 
-## Tell a timeout from a connection failure
+## Timeouts and connection failures
 
 Both throw `TransporterException`. The cause is the HTTP client's own exception in `getPrevious()`. With Guzzle, a timeout and a refused connection both arrive as `GuzzleHttp\Exception\ConnectException`, with the detail in its message.

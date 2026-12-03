@@ -1,7 +1,5 @@
 # `$client->findAddress()`
 
-Find Address
-
 Returns address suggestions for a partial address, ranked by relevance. Use it to autofill an address form as the user types.
 
 A suggestion is a display label and an `id`, not a full address. Retrieve the address with a second request to `/autocomplete/addresses/{id}/usa`. That second request is the one which decrements your lookup balance.
@@ -58,27 +56,27 @@ Pass these as keys of `$params`.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `query` | `string` | no | Address Query |
-| `dataset` | `string\|list<string>` | no | Filter by Dataset |
-| `context` | `string` | no | Context |
-| `limit` | `int` | no | Limit |
-| `bias_lonlat` | `string` | no | Bias by Geolocation |
-| `bias_ip` | `'true'` | no | Bias by Geolocation of IP |
-| `box` | `string\|list<string>` | no | Filter by Bounding Box |
-| `postal_code` | `string` | no | Filter by postal code |
-| `postal_code_2` | `string` | no | Filter by postal code prefix |
-| `postal_code_3` | `string` | no | Filter by short postal code |
-| `city` | `string` | no | Filter by city |
-| `state` | `string` | no | Filter by state |
-| `state_code` | `string` | no | Filter by state code |
-| `bias_postal_code` | `string` | no | Bias by postal code |
-| `bias_postal_code_2` | `string` | no | Bias by postal code prefix |
-| `bias_postal_code_3` | `string` | no | Bias by short postal code |
-| `bias_city` | `string` | no | Bias by city |
-| `bias_state` | `string` | no | Bias by state |
-| `bias_state_code` | `string` | no | Bias by state code |
-| `is_pobox` | `'true'\|'false'` | no | Filter by PO Box |
-| `is_business` | `'true'\|'false'` | no | Filter by business address |
+| `query` | `string` | no | The partial address string entered by the user to autocomplete. |
+| `dataset` | `string\|list<string>` | no | Comma-separated list of datasets to search within. |
+| `context` | `string` | no | Limits search results, typically within a country. |
+| `limit` | `int` | no | Specifies the maximum number of records to retrieve. |
+| `bias_lonlat` | `string` | no | Bias search to a geospatial circle determined by an origin and radius in meters. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in meters]. Only one geospatial bias may be provided. |
+| `bias_ip` | `'true'` | no | Biases search based on approximate geolocation of IP address. |
+| `box` | `string\|list<string>` | no | Restrict search to a geospatial box determined by the "top-left" and "bottom-right" geolocations. |
+| `postal_code` | `string` | no | Restrict results to addresses with a matching full postal code. Case, spaces and hyphens are ignored. For US addresses the full postal code is the nine digit ZIP+4 (`941021234`); filter on `postal_code_3` for a five digit ZIP. For UK addresses use `postcode`. |
+| `postal_code_2` | `string` | no | Restrict results to addresses whose postal code starts with the given segment. For US addresses this is the three digit ZIP prefix (sectional center), e.g. `941` for San Francisco. |
+| `postal_code_3` | `string` | no | Restrict results to addresses with a matching short postal code. For US addresses this is the five digit ZIP code. |
+| `city` | `string` | no | Restrict results to addresses in the named city, town or locality. Case, spaces and accents are ignored, so `San Francisco` and `sanfrancisco` match the same addresses. For UK addresses use `post_town`. |
+| `state` | `string` | no | Restrict results to addresses in the named state, province or region, e.g. `California`. Case and spaces are ignored. |
+| `state_code` | `string` | no | Restrict results to addresses with a matching state or region code, e.g. the two letter USPS state abbreviation `CA`. Case is ignored. |
+| `bias_postal_code` | `string` | no | Boost addresses with a matching full postal code (nine digit ZIP+4 for US addresses). Unmatched addresses still appear, ranked lower. |
+| `bias_postal_code_2` | `string` | no | Boost addresses whose postal code starts with the given segment (three digit ZIP prefix for US addresses). |
+| `bias_postal_code_3` | `string` | no | Boost addresses with a matching short postal code (five digit ZIP for US addresses). |
+| `bias_city` | `string` | no | Boost addresses in the named city, town or locality. Case, spaces and accents are ignored. |
+| `bias_state` | `string` | no | Boost addresses in the named state, province or region. |
+| `bias_state_code` | `string` | no | Boost addresses with a matching state or region code, e.g. `CA`. |
+| `is_pobox` | `'true'\|'false'` | no | `true` restricts results to PO Box addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`P`). |
+| `is_business` | `'true'\|'false'` | no | `true` restricts results to business addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`F`, a firm record). |
 
 ## Response
 

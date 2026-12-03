@@ -1,0 +1,72 @@
+# `client.EmailValidation()`
+
+Validates an email address and reports whether it is deliverable.
+
+Requires an API Key licensed for email validation. A query over 320 characters is rejected.
+
+A validated address decrements your lookup balance. An address the API cannot check returns `unknown` and costs no lookup. An address whose domain does not resolve, or publishes no MX records, returns `not_deliverable` and also costs no lookup. Only those two domain failures populate `suggestions`. Every other response returns an empty list.
+
+## Endpoint
+
+`GET /emails`
+
+See the [API reference](https://docs.addresszen.com/docs/api/email-validation) for this endpoint.
+
+## Signature
+
+```go
+func (c *Client) EmailValidation(ctx context.Context, query string, params *EmailValidationParams) (*EmailResponse, error)
+```
+
+## Arguments
+
+| Name | Type | Required | Description |
+| ---- | ---- | -------- | ----------- |
+| `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
+| `query` | `string` | yes | Specifies the email address to validate |
+| `params` | `*EmailValidationParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
+
+## Query Parameters
+
+A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`post_town` is `PostTown`); a field left at its zero value is not sent.
+
+| Name | Type | Required | Description |
+| ---- | ---- | -------- | ----------- |
+| `query` | `string` | yes | Specifies the email address to validate |
+| `tags` | `string` | no | A comma separated list of tags to query over. |
+
+## Response
+
+`*addresszen.EmailResponse`. Fields the API may leave out or send as null are pointers. `RawJSON()` returns the body as received. See [responses](https://docs.addresszen.com/docs/sdks/go/responses).
+
+## Errors
+
+An HTTP error returns `*addresszen.APIError` with the HTTP status, the API error code and the body; match it with `errors.AsType`. A transport failure returns the `net/http` error, wrapped. See [error handling](https://docs.addresszen.com/docs/sdks/go/errors).
+
+## Example
+
+```go title="email-validation/main.go"
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	addresszen "go.addresszen.com/sdk"
+)
+
+func main() {
+	client := addresszen.NewClient("ak_test")
+	res, err := client.EmailValidation(context.Background(), "support@addresszen.com", nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if email := res.Result.AsEmail(); email != nil {
+		fmt.Println(email.Result)
+		fmt.Println("Deliverable:", email.Deliverable)
+		return
+	}
+	fmt.Println("Deliverability unknown")
+}
+```

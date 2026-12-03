@@ -7,12 +7,13 @@ from addresszen import AddressZen, types
 
 with AddressZen("ak_test") as client:
     result = client.address_verify(query="1010 Cauthen Ln, Alamogordo, NM 88310")
-    if not isinstance(result, types.UsaVerifyMatch):
+    match = result.match
+    if match is None:
         print("No match:", result.match_information)
-    elif isinstance(result.match, types.UsaCassVerifiedAddress):
-        print(result.zip_code, result.match.dpv, result.match.rdi)
-    else:
-        print(result.zip_code, result.match.dataset)
+    elif isinstance(match, types.UsaCassVerifiedAddress):
+        print(result.zip_code, match.dpv, match.rdi)
+    elif isinstance(match, types.Address):
+        print(result.zip_code, match.dataset)
 ```
 
 Your key needs address verification enabled, or the call raises `AuthenticationError` with status `401`.
@@ -29,7 +30,7 @@ Check `match.dpv`, the USPS Delivery Point Validation result. `"Y"` means USPS c
 
 ## No match
 
-An address that cannot be verified still returns successfully, as a `types.UsaVerifyNoMatch` with `match` set to `None`, a `count` of `0`, empty address fields and the reason in `match_information`, such as `Address not found` or `House number not valid for this street`. The wording may change, so do not parse it. CASS corrects what it can first: an address with the wrong city or state for its ZIP code still verifies, with the corrected values.
+An address that cannot be verified still returns successfully, as a `types.UsaVerifyNoMatch` with `match` set to `None`, a `count` of `0`, empty address fields and the reason in `match_information`, such as `Address not found` or `House number not valid for this street`. The wording may change, so do not parse it: test `match` for `None`, as the example does. CASS corrects what it can first: an address with the wrong city or state for its ZIP code still verifies, with the corrected values.
 
 ## Fit and confidence
 

@@ -1,7 +1,5 @@
 # `client.key_details`
 
-Details
-
 Returns private data on a key: remaining lookups, licensed datasets, usage limits, notification settings and the search contexts the key can serve.
 
 ## Endpoint
@@ -22,7 +20,7 @@ def key_details(key)
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `String` | yes | API Key |
+| `key` | `String` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
@@ -41,7 +39,7 @@ An HTTP error raises `AddressZen::ApiError` with the HTTP `status`, the API erro
 ```ruby title="key-details.rb"
 require "addresszen"
 
-client = AddressZen::Client.new(api_key: "ak_test", management_key: "uk_test")
+client = AddressZen::Client.new(api_key: "ak_test", management_key: ENV.fetch("ADDRESSZEN_MANAGEMENT_KEY"))
 
 response = client.key_details("ak_test")
 

@@ -56,12 +56,11 @@ with AddressZen("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install addresszen
+require "addresszen"
 
-uri = URI("https://api.addresszen.com/v1/phone_numbers")
-uri.query = URI.encode_www_form(api_key: "ak_test", query: "02071128019")
-result = JSON.parse(Net::HTTP.get(uri))["result"]
+client = AddressZen::Client.new(api_key: "ak_test")
+result = client.phone_number_validation(query: "02071128019").result
 ```
 
 **PHP**
@@ -76,6 +75,30 @@ $response = file_get_contents(
   ])
 );
 $result = json_decode($response, true)["result"];
+```
+
+**Go**
+
+```go
+// go get go.addresszen.com/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	addresszen "go.addresszen.com/sdk"
+)
+
+func main() {
+	client := addresszen.NewClient("ak_test")
+	res, err := client.PhoneNumberValidation(context.Background(), "02071128019", nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result.Variant())
+}
 ```
 
 ## Response Schema (200)

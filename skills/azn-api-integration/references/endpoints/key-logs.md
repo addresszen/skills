@@ -79,12 +79,11 @@ with AddressZen("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install addresszen
+require "addresszen"
 
-uri = URI("https://api.addresszen.com/v1/keys/ak_test/lookups")
-uri.query = URI.encode_www_form(user_token: "uk_secret")
-result = JSON.parse(Net::HTTP.get(uri))["result"]
+client = AddressZen::Client.new(api_key: "ak_test", management_key: "uk_secret")
+csv = client.key_logs("ak_test")
 ```
 
 **PHP**
@@ -98,6 +97,30 @@ $response = file_get_contents(
   ])
 );
 $result = json_decode($response, true)["result"];
+```
+
+**Go**
+
+```go
+// go get go.addresszen.com/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	addresszen "go.addresszen.com/sdk"
+)
+
+func main() {
+	client := addresszen.NewClient("ak_test", addresszen.WithManagementKey("uk_secret"))
+	csv, err := client.KeyLogs(context.Background(), "ak_test", nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Print(csv)
+}
 ```
 
 ## See also

@@ -1,7 +1,5 @@
 # `$client->retrieveLicensee()`
 
-Retrieve
-
 Returns a licensee by its `sl_` key. A canceled or unknown licensee returns `404`.
 
 ## Endpoint
@@ -22,8 +20,8 @@ public function retrieveLicensee(string $key, string $licensee): LicenseeRespons
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
-| `$licensee` | `string` | yes | Licensee Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
+| `$licensee` | `string` | yes | Uniquely identifies a licensee. |
 
 ## Query Parameters
 
@@ -48,9 +46,9 @@ use AddressZen\AddressZen;
 
 require 'vendor/autoload.php';
 
-$client = AddressZen::client('ak_test', 'uk_test');
+$client = AddressZen::client('ak_test', getenv('ADDRESSZEN_MANAGEMENT_KEY') ?: null);
 
-$response = $client->retrieveLicensee('ak_test', 'sl_hk71kco54zGSGvF9eXXrvvnMOLLNh');
+$response = $client->retrieveLicensee('ak_test', 'YOUR_LICENSEE_KEY');
 
 echo $response->result->name, ': ', $response->result->key, PHP_EOL;
 ```

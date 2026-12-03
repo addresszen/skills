@@ -1,7 +1,5 @@
 # `$client->updateLicensee()`
 
-Update
-
 Updates a licensee's address, postcode, allowed URLs and daily limit. Returns the updated licensee. The name is fixed at creation.
 
 ## Endpoint
@@ -22,8 +20,8 @@ public function updateLicensee(string $key, string $licensee, array $body): Lice
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
-| `$licensee` | `string` | yes | Licensee Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
+| `$licensee` | `string` | yes | Uniquely identifies a licensee. |
 | `$body` | `array` | yes | The JSON request body. Keys under [Request Body](#request-body). |
 
 ## Query Parameters
@@ -61,9 +59,9 @@ use AddressZen\AddressZen;
 
 require 'vendor/autoload.php';
 
-$client = AddressZen::client('ak_test', 'uk_test');
+$client = AddressZen::client('ak_test', getenv('ADDRESSZEN_MANAGEMENT_KEY') ?: null);
 
-$response = $client->updateLicensee('ak_test', 'sl_hk71kco54zGSGvF9eXXrvvnMOLLNh', [
+$response = $client->updateLicensee('ak_test', 'YOUR_LICENSEE_KEY', [
     'name' => 'Acme Inc',
 ]);
 

@@ -69,12 +69,11 @@ with AddressZen("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install addresszen
+require "addresszen"
 
-uri = URI("https://api.addresszen.com/v1/places")
-uri.query = URI.encode_www_form(api_key: "ak_test", query: "london")
-result = JSON.parse(Net::HTTP.get(uri))["result"]
+client = AddressZen::Client.new(api_key: "ak_test")
+result = client.find_place(query: "london").result
 ```
 
 **PHP**
@@ -89,6 +88,34 @@ $response = file_get_contents(
   ])
 );
 $result = json_decode($response, true)["result"];
+```
+
+**Go**
+
+```go
+// go get go.addresszen.com/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	addresszen "go.addresszen.com/sdk"
+)
+
+func main() {
+	client := addresszen.NewClient("ak_test")
+	res, err := client.FindPlace(context.Background(), &addresszen.FindPlaceParams{
+		Query: "london",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, hit := range res.Result.Hits {
+		fmt.Printf("%+v\n", hit.Variant())
+	}
+}
 ```
 
 ## Response Schema (200)

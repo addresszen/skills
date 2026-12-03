@@ -1,7 +1,5 @@
 # `retrieve_licensee`
 
-Retrieve
-
 Returns a licensee by its `sl_` key. A canceled or unknown licensee returns `404`.
 
 ## Endpoint
@@ -24,8 +22,8 @@ Call `retrieve_licensee` on the `AddressZen` client. Path parameters are positio
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `str` | yes | **API Key** The API Key. Begins `ak_`. |
-| `licensee` | `str` | yes | **Licensee Key** Uniquely identifies a licensee. |
+| `key` | `str` | yes | The API Key. Begins `ak_`. |
+| `licensee` | `str` | yes | Uniquely identifies a licensee. |
 
 ## Query Parameters
 
@@ -37,6 +35,8 @@ _None._
 from addresszen.types import RetrieveLicenseeResult
 ```
 
+`RetrieveLicenseeResult` is an alias of `Licensee`, from the same module.
+
 ## Errors
 
 Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](https://docs.addresszen.com/docs/sdks/python/errors).
@@ -44,8 +44,12 @@ Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `statu
 ## Example
 
 ```python title="retrieve_licensee.py"
+import os
+
 from addresszen import AddressZen
 
 with AddressZen("ak_test") as client:
-    licensee = client.retrieve_licensee("ak_test", "sl_example", user_token="uk_example")
+    licensee = client.retrieve_licensee(
+        "ak_test", "YOUR_LICENSEE_KEY", user_token=os.environ["ADDRESSZEN_MANAGEMENT_KEY"]
+    )
 ```

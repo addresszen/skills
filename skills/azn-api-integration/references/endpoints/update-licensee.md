@@ -78,17 +78,11 @@ with AddressZen("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install addresszen
+require "addresszen"
 
-uri = URI("https://api.addresszen.com/v1/keys/ak_test/licensees/sl_ijoiqsxeQgXW2gkiE0X94?user_token=uk_secret")
-body = {
-  daily: {
-    limit: 20000,
-  },
-}
-response = Net::HTTP.post(uri, body.to_json, "Content-Type" => "application/json")
-result = JSON.parse(response.body)["result"]
+client = AddressZen::Client.new(api_key: "ak_test", management_key: "uk_secret")
+result = client.update_licensee("ak_test", "sl_ijoiqsxeQgXW2gkiE0X94", daily: { limit: 20000 }).result
 ```
 
 **PHP**
@@ -107,6 +101,32 @@ curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
 ]);
 $result = json_decode(curl_exec($ch), true)["result"];
+```
+
+**Go**
+
+```go
+// go get go.addresszen.com/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	addresszen "go.addresszen.com/sdk"
+)
+
+func main() {
+	client := addresszen.NewClient("ak_test", addresszen.WithManagementKey("uk_secret"))
+	res, err := client.UpdateLicensee(context.Background(), "ak_test", "sl_ijoiqsxeQgXW2gkiE0X94", addresszen.UpdateLicenseeBody{
+		Daily: map[string]any{"limit": 20000},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result)
+}
 ```
 
 ## Response Schema (200)

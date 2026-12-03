@@ -1,7 +1,5 @@
 # `key_logs`
 
-Logs (CSV)
-
 Returns a CSV of the charged lookups made on a key, one row per request.
 
 Requires the account Management Key. The maximum interval is 90 days. Without a start or end date the interval is the last 21 days.
@@ -50,15 +48,15 @@ Call `key_logs` on the `AddressZen` client. Path parameters are positional; quer
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `str` | yes | **API Key** The API Key. Begins `ak_`. |
+| `key` | `str` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `start` | `int` | no | **Start Timestamp** A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
-| `end` | `int` | no | **End Timestamp** An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
-| `licensee` | `str` | no | **Licensee Key** Uniquely identifies a licensee. |
+| `start` | `int` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
+| `end` | `int` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
+| `licensee` | `str` | no | Uniquely identifies a licensee. |
 
 ## Response Type
 
@@ -71,8 +69,10 @@ Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `statu
 ## Example
 
 ```python title="key_logs.py"
+import os
+
 from addresszen import AddressZen
 
 with AddressZen("ak_test") as client:
-    csv = client.key_logs("ak_test", user_token="uk_example")
+    csv = client.key_logs("ak_test", user_token=os.environ["ADDRESSZEN_MANAGEMENT_KEY"])
 ```

@@ -54,11 +54,11 @@ with AddressZen("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install addresszen
+require "addresszen"
 
-uri = URI("https://api.addresszen.com/v1/keys/ak_test")
-result = JSON.parse(Net::HTTP.get(uri))["result"]
+client = AddressZen::Client.new(api_key: "ak_test")
+result = client.key_availability("ak_test").result
 ```
 
 **PHP**
@@ -67,6 +67,30 @@ result = JSON.parse(Net::HTTP.get(uri))["result"]
 <?php
 $response = file_get_contents("https://api.addresszen.com/v1/keys/ak_test");
 $result = json_decode($response, true)["result"];
+```
+
+**Go**
+
+```go
+// go get go.addresszen.com/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	addresszen "go.addresszen.com/sdk"
+)
+
+func main() {
+	client := addresszen.NewClient("ak_test")
+	res, err := client.KeyAvailability(context.Background(), "ak_test")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result)
+}
 ```
 
 ## Response Schema (200)

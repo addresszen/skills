@@ -1,7 +1,5 @@
 # `client.update_key_details`
 
-Update Details
-
 Updates a key's settings and returns its private details. Only the fields you send change. A key on an unlimited plan ignores changes to `datasets`, `daily_limit` and `monthly_limit`. Datasets set by your plan cannot be changed here: sending one with a different value returns a 400.
 
 ## Endpoint
@@ -33,7 +31,7 @@ def update_key_details(
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `String` | yes | API Key |
+| `key` | `String` | yes | The API Key. Begins `ak_`. |
 | `keywords` | `keyword arguments` | no | One per [body field](#request-body), named as the API names them. A keyword left out or `nil` is not sent. |
 
 ## Query Parameters
@@ -69,7 +67,7 @@ An HTTP error raises `AddressZen::ApiError` with the HTTP `status`, the API erro
 ```ruby title="update-key-details.rb"
 require "addresszen"
 
-client = AddressZen::Client.new(api_key: "ak_test", management_key: "uk_test")
+client = AddressZen::Client.new(api_key: "ak_test", management_key: ENV.fetch("ADDRESSZEN_MANAGEMENT_KEY"))
 
 response = client.update_key_details(
   "ak_test",

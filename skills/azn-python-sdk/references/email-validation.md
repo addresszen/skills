@@ -10,6 +10,8 @@ with AddressZen("ak_test") as client:
     print(email.result, email.deliverable, email.suggestions)
 ```
 
+This prints `not_deliverable False []`: `example.com` is reserved and accepts no mail, so every flag below is `False` too. Try a mailbox you own to see a `deliverable` result.
+
 Your key needs email validation enabled.
 
 ## Result

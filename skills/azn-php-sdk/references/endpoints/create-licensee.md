@@ -1,8 +1,6 @@
 # `$client->createLicensee()`
 
-Create
-
-Creates a licensee on a key and returns it with its generated `sl_` key. The key must be enabled for sub-licensing.
+Creates a licensee on a key and returns it with its generated `sl_` key. The key must be enabled for sublicensing.
 
 ## Endpoint
 
@@ -22,7 +20,7 @@ public function createLicensee(string $key, array $body): LicenseeResponse
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
 | `$body` | `array` | yes | The JSON request body. Keys under [Request Body](#request-body). |
 
 ## Query Parameters
@@ -60,7 +58,7 @@ use AddressZen\AddressZen;
 
 require 'vendor/autoload.php';
 
-$client = AddressZen::client('ak_test', 'uk_test');
+$client = AddressZen::client('ak_test', getenv('ADDRESSZEN_MANAGEMENT_KEY') ?: null);
 
 $response = $client->createLicensee('ak_test', [
     'name' => 'Acme Inc',

@@ -1,7 +1,5 @@
 # `keyLogs`
 
-Logs (CSV)
-
 Returns a CSV of the charged lookups made on a key, one row per request.
 
 Requires the account Management Key. The maximum interval is 90 days. Without a start or end date the interval is the last 21 days.
@@ -48,15 +46,15 @@ import { keyLogs } from "@addresszen/sdk";
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `string` | yes | **API Key** The API Key. Begins `ak_`. |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `start` | `number` | no | **Start Timestamp** A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
-| `end` | `number` | no | **End Timestamp** An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
-| `licensee` | `string` | no | **Licensee Key** Uniquely identifies a licensee. |
+| `start` | `number` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
+| `end` | `number` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
+| `licensee` | `string` | no | Uniquely identifies a licensee. |
 
 ## Response Type
 
@@ -74,7 +72,7 @@ HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` 
 import { createZenClient, keyLogs } from "@addresszen/sdk";
 
 export const example = async () => {
-  const client = createZenClient({ userToken: "uk_example" });
+  const client = createZenClient({ userToken: process.env.MANAGEMENT_KEY });
   const { data } = await keyLogs({
     client,
     path: { key: "ak_test" },

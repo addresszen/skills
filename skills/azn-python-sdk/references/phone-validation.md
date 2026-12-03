@@ -8,7 +8,9 @@ from addresszen import AddressZen
 with AddressZen("ak_test") as client:
     phone = client.phone_number_validation(query="+442071128019")
     if phone.valid:
-        print(phone.international_format, phone.iso_country, phone.original_carrier)
+        print(phone.international_format, phone.iso_country)
+        if carrier := phone.original_carrier:
+            print(carrier.name, carrier.network_type)
 ```
 
 The number must include its country code: `+1` for the US and Canada, `+44` for the UK, `+81` for Japan. Your key needs phone validation enabled.
@@ -25,11 +27,13 @@ A valid number returns `valid=True` with:
 | `country` | Country name |
 | `original_carrier` | The network the number was first assigned to, with `network_type` such as `mobile`, `landline` or `virtual` |
 
+`network_type` is one of `mobile`, `landline`, `landline_premium`, `landline_tollfree`, `mobile_or_landline`, `virtual`, `pager`, `shared_cost`, `uan`, `voicemail` or `unknown`, or `None` when the network is not known. `mobile_or_landline` means the number range does not tell mobile and landline apart. US numbers can return it.
+
 An invalid number returns `valid=False` with every other field `None`. It does not raise an error.
 
 ## Current network
 
-Pass `current_carrier="true"` to fill `current_carrier` too. Numbers can move between networks, so `original_carrier` alone can be out of date. The extra check can be slow on some networks, so allow for it in your `timeout`.
+Pass `current_carrier="true"` to fill `current_carrier` too. Numbers can move between networks, so `original_carrier` alone can be out of date. Without the flag, `current_carrier` is still a `Carrier`, with every field `None`. The extra check can be slow on some networks, so allow for it in your `timeout`.
 
 ## Cost
 

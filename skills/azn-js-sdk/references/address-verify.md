@@ -56,8 +56,8 @@ A match returns the standardized address at the top level and the CASS record be
       "congressional_district": "02",
       "elot": "0134A",
       "time_zone": "MST",
-      "latitude": "32.91278",
-      "longitude": "-105.94904"
+      "latitude": "32.736139",
+      "longitude": "-106.039445"
     }
   },
   "code": 2000,
@@ -78,7 +78,7 @@ A match returns the standardized address at the top level and the CASS record be
 | `dpv_vacant` | `Y` if USPS records the address as vacant |
 | `dpv_cmra` | `Y` if the address is a Commercial Mail Receiving Agency, such as a mailbox store |
 | `dpv_no_stat` | `Y` if the address is vacant, receives mail as part of a drop or has no established delivery yet |
-| `rdi` | Residential Delivery Indicator: whether USPS classifies the delivery point as residential |
+| `rdi` | Residential Delivery Indicator. `Y` residential, `N` business, empty if not determined |
 
 The DPV flags are empty strings when the address was not DPV validated. The [API reference](https://docs.addresszen.com/docs/api/address-verify) lists every field, including eLOT, county, congressional district and coordinates.
 

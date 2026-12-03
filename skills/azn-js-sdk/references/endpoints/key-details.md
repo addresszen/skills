@@ -1,7 +1,5 @@
 # `keyDetails`
 
-Details
-
 Returns private data on a key: remaining lookups, licensed datasets, usage limits, notification settings and the search contexts the key can serve.
 
 ## Endpoint
@@ -22,7 +20,7 @@ import { keyDetails } from "@addresszen/sdk";
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `string` | yes | **API Key** The API Key. Begins `ak_`. |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
@@ -50,7 +48,7 @@ HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` 
 import { createZenClient, keyDetails } from "@addresszen/sdk";
 
 export const example = async () => {
-  const client = createZenClient({ userToken: "uk_example" });
+  const client = createZenClient({ userToken: process.env.MANAGEMENT_KEY });
   const { data } = await keyDetails({
     client,
     path: { key: "ak_test" },

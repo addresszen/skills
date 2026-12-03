@@ -50,12 +50,11 @@ with AddressZen("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
+# gem install addresszen
+require "addresszen"
 
-uri = URI("https://api.addresszen.com/v1/keys/ak_test/licensees/sl_ijoiqsxeQgXW2gkiE0X94?user_token=uk_secret")
-Net::HTTP.start(uri.host, use_ssl: true) do |http|
-  http.delete(uri.request_uri)
-end
+client = AddressZen::Client.new(api_key: "ak_test", management_key: "uk_secret")
+result = client.delete_licensee("ak_test", "sl_ijoiqsxeQgXW2gkiE0X94").result
 ```
 
 **PHP**
@@ -68,6 +67,30 @@ curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
 ]);
 curl_exec($ch);
+```
+
+**Go**
+
+```go
+// go get go.addresszen.com/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	addresszen "go.addresszen.com/sdk"
+)
+
+func main() {
+	client := addresszen.NewClient("ak_test", addresszen.WithManagementKey("uk_secret"))
+	res, err := client.DeleteLicensee(context.Background(), "ak_test", "sl_ijoiqsxeQgXW2gkiE0X94")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result)
+}
 ```
 
 ## Response Schema (200)

@@ -28,6 +28,7 @@ references:
   - email.md
   - phone.md
   - find.md
+  - doctor.md
 ---
 
 # AddressZen CLI (`azn`)
@@ -55,7 +56,7 @@ The CLI auto-detects non-TTY environments and emits JSON — no `--json` flag ne
   {"error":{"code":"...","message":"...","details":{}}}
   ```
 - Destructive commands (e.g. `keys configs delete`) require `--yes` in non-TTY.
-- Use env vars or flags. Never rely on `azn auth login` from an agent.
+- Use env vars or flags. Never run `azn auth login` without flags: it prompts. To save a key for the user, run `azn auth login --api-key <k>`, which writes the credentials file without prompting.
 
 ## Authentication
 
@@ -89,9 +90,30 @@ Missing api_key → error code `missing_api_key`. Missing user_token on a comman
 | `azn email` | Validate one email, a file, or stdin |
 | `azn phone` | Validate one phone number, a file, or stdin |
 | `azn find` / `resolve` | Autocomplete with `--filter`, `--bias` and `--limit`, then resolve a suggestion id to a full address (paired; see `find.md`) |
-| `azn doctor` | Env + connectivity check |
+| `azn doctor` | Check the environment, connectivity and whether the key works. First stop for a failing key (see `doctor.md`) |
 
 Read the matching reference file for flags and example output.
+
+## Error Codes
+
+Every error is `{"error":{"code","message","details"}}` with exit `1`. An error from the API carries its HTTP status and API code in `details.status` and `details.api_code`; the [error codes guide](https://docs.addresszen.com/docs/guides/error-codes) lists the API codes.
+
+| `code` | Cause | Next step |
+|---|---|---|
+| `missing_api_key` | No API key in a flag, the environment or the credentials file | Set `AZN_API_KEY` or pass `--api-key` |
+| `missing_user_token` | The command needs a user token and none is set | Set `AZN_USER_TOKEN` or pass `--user-token` |
+| `missing_argument` | A required argument is absent | Read `azn <command> --help` |
+| `invalid_input` | A flag value, option or request the CLI or API rejected | `message` names the fault; `details.allowed` lists accepted values where there is a fixed set |
+| `auth_failed` | HTTP 401. A lookup with a key the API does not recognise returns API code `4010` | Run `azn doctor` |
+| `forbidden` | HTTP 403. The key or token may not do this | Check the key's permissions |
+| `not_found` | HTTP 404. `keys get` and `auth whoami` return API code `4042` for a key that does not exist | Check the key or the id |
+| `rate_limited` | HTTP 429 | Back off, then retry |
+| `server_error` | HTTP 5xx | Retry |
+| `network_error` | The request got no response or timed out | Check the connection, then run `azn doctor` |
+| `write_failed` | The credentials file could not be written | Check the directory's permissions |
+| `unexpected_error` | Anything else | Report it with the command and output |
+
+One bad key gives two codes: `not_found` from the key commands and `auth_failed` from lookups. `azn doctor` reports both cases as `Key not found`.
 
 ## Common Pitfalls
 

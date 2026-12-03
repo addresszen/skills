@@ -1,7 +1,5 @@
 # `update_licensee`
 
-Update
-
 Updates a licensee's address, postcode, allowed URLs and daily limit. Returns the updated licensee. The name is fixed at creation.
 
 ## Endpoint
@@ -24,8 +22,8 @@ Call `update_licensee` on the `AddressZen` client. Path parameters are positiona
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `str` | yes | **API Key** The API Key. Begins `ak_`. |
-| `licensee` | `str` | yes | **Licensee Key** Uniquely identifies a licensee. |
+| `key` | `str` | yes | The API Key. Begins `ak_`. |
+| `licensee` | `str` | yes | Uniquely identifies a licensee. |
 
 ## Query Parameters
 
@@ -54,6 +52,8 @@ class UpdateLicenseeDaily(TypedDict):
 from addresszen.types import UpdateLicenseeResult
 ```
 
+`UpdateLicenseeResult` is an alias of `Licensee`, from the same module.
+
 ## Errors
 
 Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](https://docs.addresszen.com/docs/sdks/python/errors).
@@ -61,8 +61,12 @@ Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `statu
 ## Example
 
 ```python title="update_licensee.py"
+import os
+
 from addresszen import AddressZen
 
 with AddressZen("ak_test") as client:
-    licensee = client.update_licensee("ak_test", "sl_example", user_token="uk_example", name="Updated Company")
+    licensee = client.update_licensee(
+        "ak_test", "YOUR_LICENSEE_KEY", user_token=os.environ["ADDRESSZEN_MANAGEMENT_KEY"], name="Updated Company"
+    )
 ```

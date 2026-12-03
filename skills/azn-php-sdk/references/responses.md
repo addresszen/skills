@@ -30,7 +30,7 @@ echo json_encode($response, JSON_PRETTY_PRINT);
 
 Every class carries a PHPStan array shape for its `toArray()` form, and `AddressZen\Params` holds a shape for each method's `$params` and `$body`. PHPStan and IDEs that read array shapes check the keys you pass. `keyLogs()` is the exception: it returns the CSV as a string.
 
-## Read a field with more than one shape
+## Fields with several shapes
 
 Some results come in one of several forms, and the SDK picks the class that matches. Check with `instanceof`.
 

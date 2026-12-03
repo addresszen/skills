@@ -1,7 +1,5 @@
 # `address_verify`
 
-Verify Address
-
 Verifies an address against the USPS Coding Accuracy Support System (CASS) and returns it standardized and corrected.
 
 Submit the whole address in `query`, or the first address line in `query` with either `zip_code`, or `city` and `state`. A freeform `query` is parsed into those components before the search runs.
@@ -42,8 +40,8 @@ _None._
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `tags` | `str` | no | **Tags** A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
-| `remove_firm` | `Literal['true'] \| str` | no | **Remove Firm** Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. Set `remove_firm=true` to enable. Firm fields and the `native` record are unchanged. If removing the firm would leave no address lines, it is kept and the lines are returned unchanged. Building names are not removed. |
+| `tags` | `str` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
+| `remove_firm` | `bool \| Literal['true'] \| str` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. Set `remove_firm=true` to enable. Firm fields and the `native` record are unchanged. If removing the firm would leave no address lines, it is kept and the lines are returned unchanged. Building names are not removed. |
 | `context` | `str` | no | Identify the country of the address to verify. Defaults to United States (USA) |
 
 ## Request Body
@@ -60,6 +58,8 @@ _None._
 ```python
 from addresszen.types import AddressVerifyResult
 ```
+
+`AddressVerifyResult` is an alias of `UsaVerifyMatch | UsaVerifyNoMatch`, from the same module.
 
 ## Errors
 

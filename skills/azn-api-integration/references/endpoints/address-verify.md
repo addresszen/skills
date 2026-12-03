@@ -84,15 +84,11 @@ with AddressZen("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install addresszen
+require "addresszen"
 
-uri = URI("https://api.addresszen.com/v1/verify/addresses")
-body = {
-  query: "123 Main St, Springfield, IL 62701",
-}
-response = Net::HTTP.post(uri, body.to_json, "Authorization" => 'api_key="ak_test"', "Content-Type" => "application/json")
-result = JSON.parse(response.body)["result"]
+client = AddressZen::Client.new(api_key: "ak_test")
+result = client.address_verify(query: "123 Main St, Springfield, IL 62701").result
 ```
 
 **PHP**
@@ -109,6 +105,32 @@ curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
 ]);
 $result = json_decode(curl_exec($ch), true)["result"];
+```
+
+**Go**
+
+```go
+// go get go.addresszen.com/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	addresszen "go.addresszen.com/sdk"
+)
+
+func main() {
+	client := addresszen.NewClient("ak_test")
+	res, err := client.AddressVerify(context.Background(), addresszen.AddressVerifyBody{
+		Query: "123 Main St, Springfield, IL 62701",
+	}, nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result.Variant())
+}
 ```
 
 ## Response Schema (200)

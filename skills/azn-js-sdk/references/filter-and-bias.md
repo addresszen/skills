@@ -9,7 +9,7 @@ const client = createZenClient({ apiKey: "ak_test" });
 const { data } = await findAddress({
   client,
   query: {
-    query: "100 market st",
+    query: "1000 market st",
     context: "USA",
     postal_code_3: "94102",
   },
@@ -21,7 +21,7 @@ Pass the same keys to the [autocomplete helper](https://docs.addresszen.com/docs
 
 ```ts title="autocomplete-filter.ts"
 const hits = await autocomplete.find({
-  query: "100 market st",
+  query: "1000 market st",
   context: "USA",
   state_code: "CA",
 });
@@ -40,7 +40,7 @@ Set `context` to the country's three-letter ISO 3166-1 code, the same code the A
 ```ts title="context.ts"
 const { data } = await findAddress({
   client,
-  query: { query: "1425 James St", context: "CAN" },
+  query: { query: "100 Queen St W, Toronto", context: "CAN" },
 });
 ```
 

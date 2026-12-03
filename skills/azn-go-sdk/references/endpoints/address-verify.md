@@ -1,0 +1,97 @@
+# `client.AddressVerify()`
+
+Verifies an address against the USPS Coding Accuracy Support System (CASS) and returns it standardized and corrected.
+
+Submit the whole address in `query`, or the first address line in `query` with either `zip_code`, or `city` and `state`. A freeform `query` is parsed into those components before the search runs.
+
+A match returns the standardized address lines, city, state and ZIP+4, scored by `fit` and `confidence`. It also carries the CASS record behind the match: delivery point, DPV flags, carrier route, eLOT, county, congressional district, RDI, time zone and coordinates. CASS corrects what it can, so an address with the wrong city or state for its ZIP code still verifies, with the corrected values.
+
+An address that cannot be verified returns `200` with a `count` of `0`, a `null` `match` and empty address fields. `match_information` says why, e.g. `Address not found` or `House number not valid for this street`. It is for people to read and its wording may change, so test `match` for `null` rather than parsing it.
+
+In the United States every verification the CASS engine answers draws on your balance, matched or not. A query that cannot be parsed into an address does not. Elsewhere only a match draws on your balance. A key without address verification enabled returns `401`. A verification still running after 9.5 seconds aborts with `429`.
+
+## Countries
+
+Verify defaults to the United States, where it is CASS certified. Pass `context` with an ISO 3166-1 alpha-3 country code to verify an address elsewhere, e.g. `context=GBR` or `context=FRA`. The address datasets your key is licensed for decide which countries it can verify.
+
+Outside the United States there is no CASS record, so `match` is the address in the same format Retrieve Address returns: USPS-style field names, empty strings where the country has no equivalent, and the raw dataset record in `native`. Check `dataset` to tell the two apart: it is present on every non-US match and absent from a CASS match.
+
+The top-level fields (`address_line_one`, `address_line_two`, `city`, `state`, `zip_code`, `country_iso_2`) are populated for every country, along with `confidence` and `fit`.
+
+## Endpoint
+
+`POST /verify/addresses`
+
+See the [API reference](https://docs.addresszen.com/docs/api/address-verify) for this endpoint.
+
+## Signature
+
+```go
+func (c *Client) AddressVerify(ctx context.Context, body AddressVerifyBody, params *AddressVerifyParams) (*VerifyResponse, error)
+```
+
+## Arguments
+
+| Name | Type | Required | Description |
+| ---- | ---- | -------- | ----------- |
+| `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
+| `body` | `AddressVerifyBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
+| `params` | `*AddressVerifyParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
+
+## Query Parameters
+
+A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`post_town` is `PostTown`); a field left at its zero value is not sent.
+
+| Name | Type | Required | Description |
+| ---- | ---- | -------- | ----------- |
+| `tags` | `string` | no | A comma separated list of tags to query over. |
+| `remove_firm` | `string` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. |
+| `context` | `string` | no | Identify the country of the address to verify. Defaults to United States (USA) |
+
+## Request Body
+
+Set these as fields of `body`, named in Studly case (`post_town` is `PostTown`). An optional field is a pointer, set with `new(value)`, or a map; nil sends nothing.
+
+| Name | Type | Required | Description |
+| ---- | ---- | -------- | ----------- |
+| `query` | `string` | yes | Address input to verify. |
+| `zip_code` | `string` | no | Specify the ZIP code of an address. The following formats are accepted: `81073-1119`, `810731119`, `81073`. |
+| `city` | `string` | no | City of an address. |
+| `state` | `string` | no | State of an address. For the US, use the 2-letter state abbreviation. |
+
+## Response
+
+`*addresszen.VerifyResponse`. Fields the API may leave out or send as null are pointers. `RawJSON()` returns the body as received. See [responses](https://docs.addresszen.com/docs/sdks/go/responses).
+
+## Errors
+
+An HTTP error returns `*addresszen.APIError` with the HTTP status, the API error code and the body; match it with `errors.AsType`. A transport failure returns the `net/http` error, wrapped. See [error handling](https://docs.addresszen.com/docs/sdks/go/errors).
+
+## Example
+
+```go title="address-verify/main.go"
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	addresszen "go.addresszen.com/sdk"
+)
+
+func main() {
+	client := addresszen.NewClient("ak_test")
+	res, err := client.AddressVerify(context.Background(), addresszen.AddressVerifyBody{
+		Query: "1010 Cauthen Ln, Alamogordo, NM 88310",
+	}, nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if m := res.Result.AsUsaVerifyMatch(); m != nil {
+		fmt.Printf("%s, %s, %s %s\n", m.AddressLineOne, m.City, m.State, m.ZipCode)
+		return
+	}
+	fmt.Println("No match")
+}
+```

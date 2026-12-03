@@ -6,7 +6,7 @@
 
 **Tags:** Licensees
 
-Returns a key's licensees, oldest first, up to 100 per request. The list omits canceled licensees. The key must be enabled for sub-licensing.
+Returns a key's licensees, oldest first, up to 100 per request. The list omits canceled licensees. The key must be enabled for sublicensing.
 
 ## Parameters
 
@@ -53,12 +53,11 @@ with AddressZen("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install addresszen
+require "addresszen"
 
-uri = URI("https://api.addresszen.com/v1/keys/ak_test/licensees")
-uri.query = URI.encode_www_form(user_token: "uk_secret")
-result = JSON.parse(Net::HTTP.get(uri))["result"]
+client = AddressZen::Client.new(api_key: "ak_test", management_key: "uk_secret")
+result = client.list_licensees("ak_test").result
 ```
 
 **PHP**
@@ -72,6 +71,30 @@ $response = file_get_contents(
   ])
 );
 $result = json_decode($response, true)["result"];
+```
+
+**Go**
+
+```go
+// go get go.addresszen.com/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	addresszen "go.addresszen.com/sdk"
+)
+
+func main() {
+	client := addresszen.NewClient("ak_test", addresszen.WithManagementKey("uk_secret"))
+	res, err := client.ListLicensees(context.Background(), "ak_test", nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result)
+}
 ```
 
 ## Response Schema (200)

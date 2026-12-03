@@ -1,7 +1,5 @@
 # `$client->keyLogs()`
 
-Logs (CSV)
-
 Returns a CSV of the charged lookups made on a key, one row per request.
 
 Requires the account Management Key. The maximum interval is 90 days. Without a start or end date the interval is the last 21 days.
@@ -48,7 +46,7 @@ public function keyLogs(string $key, array $params = []): string
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
 | `$params` | `array` | no | Query parameters. Keys under [Query Parameters](#query-parameters). |
 
 ## Query Parameters
@@ -57,9 +55,9 @@ Pass these as keys of `$params`.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `start` | `int` | no | Start Timestamp |
-| `end` | `int` | no | End Timestamp |
-| `licensee` | `string` | no | Licensee Key |
+| `start` | `int` | no | A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651` |
+| `end` | `int` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882` |
+| `licensee` | `string` | no | Uniquely identifies a licensee. |
 
 ## Response
 
@@ -80,7 +78,7 @@ use AddressZen\AddressZen;
 
 require 'vendor/autoload.php';
 
-$client = AddressZen::client('ak_test', 'uk_test');
+$client = AddressZen::client('ak_test', getenv('ADDRESSZEN_MANAGEMENT_KEY') ?: null);
 
 $csv = $client->keyLogs('ak_test', [
     'start' => strtotime('-7 days') * 1000,

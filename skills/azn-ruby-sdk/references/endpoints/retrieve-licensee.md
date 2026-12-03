@@ -1,7 +1,5 @@
 # `client.retrieve_licensee`
 
-Retrieve
-
 Returns a licensee by its `sl_` key. A canceled or unknown licensee returns `404`.
 
 ## Endpoint
@@ -22,8 +20,8 @@ def retrieve_licensee(key, licensee)
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `String` | yes | API Key |
-| `licensee` | `String` | yes | Licensee Key |
+| `key` | `String` | yes | The API Key. Begins `ak_`. |
+| `licensee` | `String` | yes | Uniquely identifies a licensee. |
 
 ## Query Parameters
 
@@ -42,9 +40,9 @@ An HTTP error raises `AddressZen::ApiError` with the HTTP `status`, the API erro
 ```ruby title="retrieve-licensee.rb"
 require "addresszen"
 
-client = AddressZen::Client.new(api_key: "ak_test", management_key: "uk_test")
+client = AddressZen::Client.new(api_key: "ak_test", management_key: ENV.fetch("ADDRESSZEN_MANAGEMENT_KEY"))
 
-response = client.retrieve_licensee("ak_test", "sl_hk71kco54zGSGvF9eXXrvvnMOLLNh")
+response = client.retrieve_licensee("ak_test", "YOUR_LICENSEE_KEY")
 
 puts "#{response.result.name}: #{response.result.key}"
 ```

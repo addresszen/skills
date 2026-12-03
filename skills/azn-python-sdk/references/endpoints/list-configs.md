@@ -1,7 +1,5 @@
 # `list_configs`
 
-List
-
 Returns every configuration stored against a key, oldest first.
 
 ## Endpoint
@@ -24,7 +22,7 @@ Call `list_configs` on the `AddressZen` client. Path parameters are positional; 
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `str` | yes | **API Key** The API Key. Begins `ak_`. |
+| `key` | `str` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
@@ -43,8 +41,10 @@ Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `statu
 ## Example
 
 ```python title="list_configs.py"
+import os
+
 from addresszen import AddressZen
 
 with AddressZen("ak_test") as client:
-    configs = client.list_configs("ak_test", user_token="uk_example")
+    configs = client.list_configs("ak_test", user_token=os.environ["ADDRESSZEN_MANAGEMENT_KEY"])
 ```

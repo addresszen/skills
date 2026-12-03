@@ -74,16 +74,15 @@ with AddressZen("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install addresszen
+require "addresszen"
 
-uri = URI("https://api.addresszen.com/v1/keys/ak_test/configs?user_token=uk_secret")
-body = {
+client = AddressZen::Client.new(api_key: "ak_test", management_key: "uk_secret")
+result = client.create_config(
+  "ak_test",
   name: "woocommerce",
-  payload: '{"removeOrganisation": false}',
-}
-response = Net::HTTP.post(uri, body.to_json, "Content-Type" => "application/json")
-result = JSON.parse(response.body)["result"]
+  payload: '{"removeOrganisation": false}'
+).result
 ```
 
 **PHP**
@@ -101,6 +100,33 @@ curl_setopt_array($ch, [
   CURLOPT_RETURNTRANSFER => true,
 ]);
 $result = json_decode(curl_exec($ch), true)["result"];
+```
+
+**Go**
+
+```go
+// go get go.addresszen.com/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	addresszen "go.addresszen.com/sdk"
+)
+
+func main() {
+	client := addresszen.NewClient("ak_test", addresszen.WithManagementKey("uk_secret"))
+	res, err := client.CreateConfig(context.Background(), "ak_test", addresszen.CreateConfigBody{
+		Name:    "woocommerce",
+		Payload: `{"removeOrganisation": false}`,
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result)
+}
 ```
 
 ## Response Schema (200)

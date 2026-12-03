@@ -31,7 +31,7 @@ Address retrieved using CASS compliant address verification process
 | `fips_county_code` | yes | string | Federal Information Processing Standard code for a county. Empty string if not present |  |
 | `firm` | yes | string | Company name in a business address |  |
 | `footnotes` | yes | string | Letter codes returned by ZIP+4 encoding. Empty string if not present |  |
-| `geo_coded` | yes | boolean | Indicates whether the address was geo-coded |  |
+| `geo_coded` | yes | boolean | Indicates whether the address was geocoded |  |
 | `lacs_indicator` | yes | `L` \| `""` | Indicates whether a record may benefit from LACS processing. |  |
 | `lacs_link_footnote` | yes | `A` \| `00` \| `09` \| `14` \| `92` \| `""` | LACSLink Footnote. Return Code returned by the LACSLink process when an accurate address match could not be made. These codes help identify the type of move and the type of deficiency in the record which prevents a match. |  |
 | `lacs_link_indicator` | yes | `Y` \| `S` \| `N` \| `""` | LACSLink Indicator. Indicates whether the input address matched a record in the LACSLink database. |  |

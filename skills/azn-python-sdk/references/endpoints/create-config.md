@@ -1,7 +1,5 @@
 # `create_config`
 
-Create
-
 Creates a named configuration on a key and returns it.
 
 ## Endpoint
@@ -24,7 +22,7 @@ Call `create_config` on the `AddressZen` client. Path parameters are positional;
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `str` | yes | **API Key** The API Key. Begins `ak_`. |
+| `key` | `str` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
@@ -43,6 +41,8 @@ _None._
 from addresszen.types import CreateConfigResult
 ```
 
+`CreateConfigResult` is an alias of `Config`, from the same module.
+
 ## Errors
 
 Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `status` and the API error `code` and `message`. Connection failures and timeouts raise `TransportError`. Unexpected responses raise `ProtocolError`. All derive from `ClientError`. A result that does not match the spec is returned unvalidated with a `ResponseValidationWarning`. See [error handling](https://docs.addresszen.com/docs/sdks/python/errors).
@@ -51,11 +51,15 @@ Unsuccessful HTTP responses raise `APIError` or a subclass, with the HTTP `statu
 
 ```python title="create_config.py"
 import json
+import os
 
 from addresszen import AddressZen
 
 with AddressZen("ak_test") as client:
     config = client.create_config(
-        "ak_test", user_token="uk_example", name="checkout", payload=json.dumps({"enabled": True})
+        "ak_test",
+        user_token=os.environ["ADDRESSZEN_MANAGEMENT_KEY"],
+        name="checkout",
+        payload=json.dumps({"enabled": True}),
     )
 ```

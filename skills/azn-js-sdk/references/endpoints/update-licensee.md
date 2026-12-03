@@ -1,7 +1,5 @@
 # `updateLicensee`
 
-Update
-
 Updates a licensee's address, postcode, allowed URLs and daily limit. Returns the updated licensee. The name is fixed at creation.
 
 ## Endpoint
@@ -22,8 +20,8 @@ import { updateLicensee } from "@addresszen/sdk";
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `string` | yes | **API Key** The API Key. Begins `ak_`. |
-| `licensee` | `string` | yes | **Licensee Key** Uniquely identifies a licensee. |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
+| `licensee` | `string` | yes | Uniquely identifies a licensee. |
 
 ## Query Parameters
 
@@ -57,10 +55,10 @@ HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` 
 import { createZenClient, updateLicensee } from "@addresszen/sdk";
 
 export const example = async () => {
-  const client = createZenClient({ userToken: "uk_example" });
+  const client = createZenClient({ userToken: process.env.MANAGEMENT_KEY });
   const { data } = await updateLicensee({
     client,
-    path: { key: "ak_test", licensee: "sl_example" },
+    path: { key: "ak_test", licensee: "YOUR_LICENSEE_KEY" },
     body: { name: "Updated Company" },
   });
   return data;

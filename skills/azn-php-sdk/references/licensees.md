@@ -39,7 +39,7 @@ foreach ($page->licensees as $licensee) {
 }
 ```
 
-## Update or delete a licensee
+## Update or delete
 
 Pass your key and the licensee's key:
 

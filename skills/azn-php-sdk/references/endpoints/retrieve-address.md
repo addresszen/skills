@@ -1,7 +1,5 @@
 # `$client->retrieveAddress()`
 
-Retrieve Address
-
 Returns the full address for an autocomplete suggestion id.
 
 This is the charged step of address autocomplete. A successful retrieval decrements your lookup balance. An id which resolves to no address returns `404`.
@@ -24,7 +22,7 @@ public function retrieveAddress(string $address, array $params = []): UsaResolve
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$address` | `string` | yes | ID of address suggestion |
+| `$address` | `string` | yes | ID of address suggestion provided by the API to fully retrieve. |
 | `$params` | `array` | no | Query parameters. Keys under [Query Parameters](#query-parameters). |
 
 ## Query Parameters
@@ -33,10 +31,10 @@ Pass these as keys of `$params`.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `licensee` | `string` | no | Licensee Key |
-| `filter` | `string\|list<string>` | no | Restrict Result Fields |
-| `tags` | `string\|list<string>` | no | Tags |
-| `remove_firm` | `'true'` | no | Remove Firm |
+| `licensee` | `string` | no | Uniquely identifies a licensee. |
+| `filter` | `string\|list<string>` | no | Comma separated whitelist of address elements to return. |
+| `tags` | `string\|list<string>` | no | A comma separated list of tags to query over. |
+| `remove_firm` | `'true'` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. |
 
 ## Response
 

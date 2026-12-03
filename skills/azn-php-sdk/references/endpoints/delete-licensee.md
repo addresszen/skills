@@ -1,7 +1,5 @@
 # `$client->deleteLicensee()`
 
-Cancel
-
 Cancels a licensee. Its key stops working and it drops out of the licensee list. Contact us to reverse it.
 
 ## Endpoint
@@ -22,8 +20,8 @@ public function deleteLicensee(string $key, string $licensee): DeleteLicenseeRes
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `$key` | `string` | yes | API Key |
-| `$licensee` | `string` | yes | Licensee Key |
+| `$key` | `string` | yes | The API Key. Begins `ak_`. |
+| `$licensee` | `string` | yes | Uniquely identifies a licensee. |
 
 ## Query Parameters
 
@@ -48,9 +46,9 @@ use AddressZen\AddressZen;
 
 require 'vendor/autoload.php';
 
-$client = AddressZen::client('ak_test', 'uk_test');
+$client = AddressZen::client('ak_test', getenv('ADDRESSZEN_MANAGEMENT_KEY') ?: null);
 
-$response = $client->deleteLicensee('ak_test', 'sl_hk71kco54zGSGvF9eXXrvvnMOLLNh');
+$response = $client->deleteLicensee('ak_test', 'YOUR_LICENSEE_KEY');
 
 echo 'Deleted: ', $response->result->deleted, PHP_EOL;
 ```

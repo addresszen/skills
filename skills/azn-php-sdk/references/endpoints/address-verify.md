@@ -1,7 +1,5 @@
 # `$client->addressVerify()`
 
-Verify Address
-
 Verifies an address against the USPS Coding Accuracy Support System (CASS) and returns it standardized and corrected.
 
 Submit the whole address in `query`, or the first address line in `query` with either `zip_code`, or `city` and `state`. A freeform `query` is parsed into those components before the search runs.
@@ -45,8 +43,8 @@ Pass these as keys of `$params`.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `tags` | `string\|list<string>` | no | Tags |
-| `remove_firm` | `'true'` | no | Remove Firm |
+| `tags` | `string\|list<string>` | no | A comma separated list of tags to query over. |
+| `remove_firm` | `'true'` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. |
 | `context` | `string` | no | Identify the country of the address to verify. Defaults to United States (USA) |
 
 ## Request Body

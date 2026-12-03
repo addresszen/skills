@@ -10,7 +10,7 @@ Address autocomplete in two steps. `find` returns suggestions and spends no look
 
 | Flag | Description |
 |---|---|
-| `--country <iso3>` | Search one country, by ISO-3 code (for example USA, CAN). Defaults to USA. A value that is not three letters, such as `CA`, fails with `invalid_input`; an unsupported three-letter code falls back to USA. [Supported Countries](https://docs.addresszen.com/docs/data/supported-countries) lists the codes |
+| `--country <iso3>` | Search one country, by ISO-3 code (for example USA, CAN). Defaults to USA. A code the API does not cover, or a value that is not three letters, fails with `invalid_input`; `details.allowed` lists the supported codes, as does [Supported Countries](https://docs.addresszen.com/docs/data/supported-countries) |
 | `--limit <n>` | Maximum suggestions, 1 to 100 (default 10) |
 | `--filter <key=value>` | Return only suggestions that match. Repeatable |
 | `--bias <key=value>` | Rank matching suggestions first without excluding the rest. Repeatable |

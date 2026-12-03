@@ -1,8 +1,6 @@
 # `createLicensee`
 
-Create
-
-Creates a licensee on a key and returns it with its generated `sl_` key. The key must be enabled for sub-licensing.
+Creates a licensee on a key and returns it with its generated `sl_` key. The key must be enabled for sublicensing.
 
 ## Endpoint
 
@@ -22,7 +20,7 @@ import { createLicensee } from "@addresszen/sdk";
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `string` | yes | **API Key** The API Key. Begins `ak_`. |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
@@ -56,7 +54,7 @@ HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` 
 import { createZenClient, createLicensee } from "@addresszen/sdk";
 
 export const example = async () => {
-  const client = createZenClient({ userToken: "uk_example" });
+  const client = createZenClient({ userToken: process.env.MANAGEMENT_KEY });
   const { data } = await createLicensee({
     client,
     path: { key: "ak_test" },

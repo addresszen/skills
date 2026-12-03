@@ -1,12 +1,14 @@
 ---
 name: azn-python-sdk
-description: Use when integrating the AddressZen Python SDK (addresszen on PyPI). Covers US address verification, email and phone validation, API keys, licensees and error handling, plus a reference for every API operation including autocomplete by country.
+description: Use when integrating the AddressZen Python SDK (addresszen on PyPI). Covers address autocomplete with filters and bias, US address verification, email and phone validation, API keys, licensees and error handling, plus a reference for every API operation.
 license: SEE LICENSE IN LICENSE
 metadata:
   author: addresszen
   homepage: https://addresszen.com
 references:
   - setup.md
+  - autocomplete.md
+  - filter-and-bias.md
   - address-verify.md
   - email-validation.md
   - phone-validation.md
@@ -46,6 +48,8 @@ Pass the API key to the client. Key management (except `key_availability`), lice
 ## References
 
 - [Setup](./references/setup.md)
+- [Autocomplete](./references/autocomplete.md)
+- [Filter and bias](./references/filter-and-bias.md)
 - [Address verification](./references/address-verify.md)
 - [Email validation](./references/email-validation.md)
 - [Phone validation](./references/phone-validation.md)

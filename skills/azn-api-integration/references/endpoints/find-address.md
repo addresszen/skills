@@ -58,7 +58,7 @@ Autocomplete requests do not draw on your balance. Resolving a suggestion to a f
 | `bias_postal_code` | query | no | string | Boost addresses with a matching full postal code (nine digit ZIP+4 for US addresses). Unmatched addresses still appear, ranked lower. |
 | `bias_postal_code_2` | query | no | string | Boost addresses whose postal code starts with the given segment (three digit ZIP prefix for US addresses). |
 | `bias_postal_code_3` | query | no | string | Boost addresses with a matching short postal code (five digit ZIP for US addresses). |
-| `bias_city` | query | no | string | Boost addresses in the named city, town or locality. Case, spaces and accents are ignored. For UK addresses use `bias_posttown`. |
+| `bias_city` | query | no | string | Boost addresses in the named city, town or locality. Case, spaces and accents are ignored. |
 | `bias_state` | query | no | string | Boost addresses in the named state, province or region. |
 | `bias_state_code` | query | no | string | Boost addresses with a matching state or region code, e.g. `CA`. |
 | `is_pobox` | query | no | `true` \| `false` | `true` restricts results to PO Box addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`P`). |
@@ -117,12 +117,11 @@ with AddressZen("ak_test") as client:
 **Ruby**
 
 ```ruby
-require "net/http"
-require "json"
+# gem install addresszen
+require "addresszen"
 
-uri = URI("https://api.addresszen.com/v1/autocomplete/addresses")
-uri.query = URI.encode_www_form(api_key: "ak_test", query: "1600 Pennsylvania")
-result = JSON.parse(Net::HTTP.get(uri))["result"]
+client = AddressZen::Client.new(api_key: "ak_test")
+result = client.find_address(query: "1600 Pennsylvania").result
 ```
 
 **PHP**
@@ -137,6 +136,32 @@ $response = file_get_contents(
   ])
 );
 $result = json_decode($response, true)["result"];
+```
+
+**Go**
+
+```go
+// go get go.addresszen.com/sdk
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	addresszen "go.addresszen.com/sdk"
+)
+
+func main() {
+	client := addresszen.NewClient("ak_test")
+	res, err := client.FindAddress(context.Background(), &addresszen.FindAddressParams{
+		Query: "1600 Pennsylvania",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v\n", res.Result)
+}
 ```
 
 ## Response Schema (200)

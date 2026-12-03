@@ -1,7 +1,5 @@
 # `createConfig`
 
-Create
-
 Creates a named configuration on a key and returns it.
 
 ## Endpoint
@@ -22,7 +20,7 @@ import { createConfig } from "@addresszen/sdk";
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `string` | yes | **API Key** The API Key. Begins `ak_`. |
+| `key` | `string` | yes | The API Key. Begins `ak_`. |
 
 ## Query Parameters
 
@@ -56,7 +54,7 @@ HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` 
 import { createZenClient, createConfig } from "@addresszen/sdk";
 
 export const example = async () => {
-  const client = createZenClient({ userToken: "uk_example" });
+  const client = createZenClient({ userToken: process.env.MANAGEMENT_KEY });
   const { data } = await createConfig({
     client,
     path: { key: "ak_test" },

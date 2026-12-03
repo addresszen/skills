@@ -12,6 +12,7 @@ A collection of skills for AI coding agents (Claude Code, Cursor, Codex) providi
 - **`azn-python-sdk`** - integrating `addresszen` on PyPI, the Python SDK: typed methods and Pydantic models for every API operation: US address verification, email and phone validation, autocomplete, keys and licensees.
 - **`azn-php-sdk`** - integrating `addresszen/sdk` on Packagist, the PHP SDK, and its Symfony bundle and Laravel package: one typed method and read-only response class for every API operation: US address verification, autocomplete, email and phone validation, keys and licensees.
 - **`azn-ruby-sdk`** - integrating `addresszen` on RubyGems, the Ruby SDK: one method with keyword arguments and a response class with a reader per field for every API operation: US address verification, autocomplete, email and phone validation, keys and licensees.
+- **`azn-go-sdk`** - integrating `go.addresszen.com/sdk`, the Go SDK: typed methods and structs for every API operation on the standard library alone: US address verification, autocomplete, email and phone validation, keys and licensees.
 
 ## Install
 
@@ -21,10 +22,10 @@ npx skills add addresszen/skills
 
 ## Source
 
-Authored in a private upstream monorepo at `packages/skills-zen/` and mirrored to this public repo. To contribute:
+This repo is a read-only mirror. Skills are maintained upstream and published here on each release. To contribute:
 
 1. Report issues here on GitHub
-2. Submit PRs here; maintainers will cherry-pick into atlas
+2. Submit PRs here; maintainers apply accepted changes upstream and they arrive here in the next release
 3. Reach out at support@addresszen.com if you have questions
 
 ## License

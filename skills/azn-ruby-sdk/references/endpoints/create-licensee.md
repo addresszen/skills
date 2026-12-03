@@ -1,8 +1,6 @@
 # `client.create_licensee`
 
-Create
-
-Creates a licensee on a key and returns it with its generated `sl_` key. The key must be enabled for sub-licensing.
+Creates a licensee on a key and returns it with its generated `sl_` key. The key must be enabled for sublicensing.
 
 ## Endpoint
 
@@ -22,7 +20,7 @@ def create_licensee(key, name: nil, address: nil, postcode: nil, whitelist: nil,
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `key` | `String` | yes | API Key |
+| `key` | `String` | yes | The API Key. Begins `ak_`. |
 | `keywords` | `keyword arguments` | no | One per [body field](#request-body), named as the API names them. A keyword left out or `nil` is not sent. |
 
 ## Query Parameters
@@ -54,7 +52,7 @@ An HTTP error raises `AddressZen::ApiError` with the HTTP `status`, the API erro
 ```ruby title="create-licensee.rb"
 require "addresszen"
 
-client = AddressZen::Client.new(api_key: "ak_test", management_key: "uk_test")
+client = AddressZen::Client.new(api_key: "ak_test", management_key: ENV.fetch("ADDRESSZEN_MANAGEMENT_KEY"))
 
 response = client.create_licensee(
   "ak_test",
