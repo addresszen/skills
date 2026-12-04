@@ -12,6 +12,8 @@ Requires an API Key licensed for email validation. A query over 320 characters i
 
 A validated address decrements your lookup balance. An address the API cannot check returns `unknown` and costs no lookup. An address whose domain does not resolve, or publishes no MX records, returns `not_deliverable` and also costs no lookup. Only those two domain failures populate `suggestions`. Every other response returns an empty list.
 
+Use `test@iddqd.org` to test your integration. It always returns the same `deliverable` response, costs no lookup and needs no email validation licence. The query is matched ignoring case and surrounding whitespace.
+
 ## Parameters
 
 | Name | In | Required | Type | Description |
@@ -26,7 +28,7 @@ A validated address decrements your lookup balance. An address the API cannot ch
 ```bash
 curl -G 'https://api.addresszen.com/v1/emails' \
   -d 'api_key=ak_test' \
-  --data-urlencode 'query=foo@domain.com'
+  --data-urlencode 'query=test@iddqd.org'
 ```
 
 **JavaScript**
@@ -38,7 +40,7 @@ const client = createZenClient({ apiKey: 'ak_test' });
 
 const { data } = await emailValidation({
   client,
-  query: { query: 'foo@domain.com' },
+  query: { query: 'test@iddqd.org' },
 });
 ```
 
@@ -49,7 +51,7 @@ const { data } = await emailValidation({
 from addresszen import AddressZen
 
 with AddressZen("ak_test") as client:
-    result = client.email_validation(query="foo@domain.com")
+    result = client.email_validation(query="test@iddqd.org")
 ```
 
 **Ruby**
@@ -59,7 +61,7 @@ with AddressZen("ak_test") as client:
 require "addresszen"
 
 client = AddressZen::Client.new(api_key: "ak_test")
-result = client.email_validation(query: "foo@domain.com").result
+result = client.email_validation(query: "test@iddqd.org").result
 ```
 
 **PHP**
@@ -70,7 +72,7 @@ $response = file_get_contents(
   "https://api.addresszen.com/v1/emails?" .
   http_build_query([
     "api_key" => "ak_test",
-    "query" => "foo@domain.com",
+    "query" => "test@iddqd.org",
   ])
 );
 $result = json_decode($response, true)["result"];
@@ -92,7 +94,7 @@ import (
 
 func main() {
 	client := addresszen.NewClient("ak_test")
-	res, err := client.EmailValidation(context.Background(), "foo@domain.com", nil)
+	res, err := client.EmailValidation(context.Background(), "test@iddqd.org", nil)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -117,7 +119,7 @@ func main() {
     "deliverable": true,
     "catchall": false,
     "free": false,
-    "role": true,
+    "role": false,
     "disposable": false,
     "suggestions": []
   },

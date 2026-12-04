@@ -4,7 +4,16 @@ Validates a phone number and returns its country, its national and international
 
 Requires an API Key licensed for phone validation.
 
-Every query decrements your lookup balance, including a number that fails to parse and a number reported as invalid.
+Every query other than the test numbers below decrements your lookup balance, including a number that fails to parse and a number reported as invalid.
+
+Use a test number to test your integration. Each always returns the same response, costs no lookup and needs no phone validation licence.
+
+| Test number | Response |
+| --- | --- |
+| `+447700900000` | A valid UK mobile number |
+| `+12025550100` | A valid US mobile number |
+
+Any format of a test number is accepted, such as `447700900000`, `00447700900000` or `+1 (202) 555-0100`. In a URL, encode the `+` as `%2B`.
 
 ## Endpoint
 
@@ -27,7 +36,7 @@ _None._
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `api_key` | `string` | no | Your unique identifier that allows access to our APIs. Begins `ak_`. Available from your dashboard. |
-| `query` | `string` | yes | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, UK phone numbers should be prefixed with `+44`, `44` or `0044`. |
+| `query` | `string` | yes | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, US phone numbers should be prefixed with `+1`, `1` or `001`. |
 | `current_carrier` | `"true"` | no | When set to `true`, the API retrieves and populates the current network of the phone number. This operation can be slow, depending on the network and local conditions. |
 | `tags` | `string` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
 
@@ -50,7 +59,7 @@ export const example = async () => {
   const client = createZenClient({ apiKey: "ak_test" });
   const { data } = await phoneNumberValidation({
     client,
-    query: { query: "+12025550123" },
+    query: { query: "+12025550100" },
   });
   return data;
 };

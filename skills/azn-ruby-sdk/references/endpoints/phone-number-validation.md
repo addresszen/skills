@@ -4,7 +4,16 @@ Validates a phone number and returns its country, its national and international
 
 Requires an API Key licensed for phone validation.
 
-Every query decrements your lookup balance, including a number that fails to parse and a number reported as invalid.
+Every query other than the test numbers below decrements your lookup balance, including a number that fails to parse and a number reported as invalid.
+
+Use a test number to test your integration. Each always returns the same response, costs no lookup and needs no phone validation licence.
+
+| Test number | Response |
+| --- | --- |
+| `+447700900000` | A valid UK mobile number |
+| `+12025550100` | A valid US mobile number |
+
+Any format of a test number is accepted, such as `447700900000`, `00447700900000` or `+1 (202) 555-0100`. In a URL, encode the `+` as `%2B`.
 
 ## Endpoint
 
@@ -22,7 +31,7 @@ def phone_number_validation(query:, current_carrier: nil, tags: nil)
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `query:` | `String` | yes | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, UK phone numbers should be prefixed with `+44`, `44` or `0044`. |
+| `query:` | `String` | yes | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, US phone numbers should be prefixed with `+1`, `1` or `001`. |
 | `current_carrier:` | `Boolean, String` | no | When set to `true`, the API retrieves and populates the current network of the phone number. |
 | `tags:` | `String, Array<String>` | no | A comma separated list of tags to query over. |
 
@@ -32,7 +41,7 @@ Pass these as keyword arguments. A keyword left out or `nil` is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `query` | `String` | yes | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, UK phone numbers should be prefixed with `+44`, `44` or `0044`. |
+| `query` | `String` | yes | Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, US phone numbers should be prefixed with `+1`, `1` or `001`. |
 | `current_carrier` | `Boolean, String` | no | When set to `true`, the API retrieves and populates the current network of the phone number. |
 | `tags` | `String, Array<String>` | no | A comma separated list of tags to query over. |
 

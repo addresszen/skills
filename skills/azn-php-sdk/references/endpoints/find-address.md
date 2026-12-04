@@ -63,10 +63,10 @@ Pass these as keys of `$params`.
 | `bias_lonlat` | `string` | no | Bias search to a geospatial circle determined by an origin and radius in meters. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in meters]. Only one geospatial bias may be provided. |
 | `bias_ip` | `'true'` | no | Biases search based on approximate geolocation of IP address. |
 | `box` | `string\|list<string>` | no | Restrict search to a geospatial box determined by the "top-left" and "bottom-right" geolocations. |
-| `postal_code` | `string` | no | Restrict results to addresses with a matching full postal code. Case, spaces and hyphens are ignored. For US addresses the full postal code is the nine digit ZIP+4 (`941021234`); filter on `postal_code_3` for a five digit ZIP. For UK addresses use `postcode`. |
+| `postal_code` | `string` | no | Restrict results to addresses with a matching full postal code. Case, spaces and hyphens are ignored. For US addresses the full postal code is the nine digit ZIP+4 (`941021234`); filter on `postal_code_3` for a five digit ZIP. |
 | `postal_code_2` | `string` | no | Restrict results to addresses whose postal code starts with the given segment. For US addresses this is the three digit ZIP prefix (sectional center), e.g. `941` for San Francisco. |
 | `postal_code_3` | `string` | no | Restrict results to addresses with a matching short postal code. For US addresses this is the five digit ZIP code. |
-| `city` | `string` | no | Restrict results to addresses in the named city, town or locality. Case, spaces and accents are ignored, so `San Francisco` and `sanfrancisco` match the same addresses. For UK addresses use `post_town`. |
+| `city` | `string` | no | Restrict results to addresses in the named city, town or locality. Case, spaces and accents are ignored, so `San Francisco` and `sanfrancisco` match the same addresses. |
 | `state` | `string` | no | Restrict results to addresses in the named state, province or region, e.g. `California`. Case and spaces are ignored. |
 | `state_code` | `string` | no | Restrict results to addresses with a matching state or region code, e.g. the two letter USPS state abbreviation `CA`. Case is ignored. |
 | `bias_postal_code` | `string` | no | Boost addresses with a matching full postal code (nine digit ZIP+4 for US addresses). Unmatched addresses still appear, ranked lower. |

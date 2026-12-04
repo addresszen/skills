@@ -1,6 +1,6 @@
 # azn phone
 
-Validate phone numbers: `GET /phone_numbers`. Requires `api_key`. Each input counts as a paid lookup.
+Validate phone numbers: `GET /phone_numbers`. Requires `api_key`. Each input counts as a paid lookup, except the test number `+12025550100`, which always returns the response below at no cost.
 
 ## Usage
 
@@ -19,7 +19,7 @@ azn phone --stdin
 
 Exactly one of: `[query]`, `--file`, `--stdin`. Requests are tagged `cli`.
 
-Include the country code (for example `+12025550173`) for reliable parsing.
+Include the country code (for example `+12025550100`) for reliable parsing.
 
 ## Output
 
@@ -27,17 +27,17 @@ Include the country code (for example `+12025550173`) for reliable parsing.
 
 ```json
 {
-  "query": "+12025550173",
+  "query": "+12025550100",
   "response": {
     "result": {
       "valid": true,
-      "national_format": "(202) 555-0173",
-      "international_format": "+1 202-555-0173",
+      "national_format": "(202) 555-0100",
+      "international_format": "+1 202-555-0100",
       "iso_country": "USA",
       "iso_country_2": "US",
       "country": "United States",
-      "current_carrier": { "name": null },
-      "original_carrier": { "name": "Example Telecom", "network_type": "landline" }
+      "current_carrier": { "network_code": null, "name": null, "country": null, "network_type": null },
+      "original_carrier": { "network_code": null, "name": "Test Network", "country": "US", "network_type": "mobile" }
     }
   }
 }
@@ -57,7 +57,7 @@ A row that fails its lookup doesn't abort the batch: in CSV its `status` becomes
 
 ```bash
 # Single: is it valid?
-azn phone "+12025550173" | jq .response.result.valid
+azn phone "+12025550100" | jq .response.result.valid
 
 # Batch to CSV
 cat numbers.txt | azn phone --stdin > numbers.csv

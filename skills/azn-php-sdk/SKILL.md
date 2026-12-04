@@ -20,7 +20,7 @@ references:
 
 # AddressZen PHP SDK
 
-Call the AddressZen API from PHP 8.2 or later with one typed method per API operation and read-only response objects. The SDK sends requests through the PSR-18 client already in the project, found by `php-http/discovery`, so Guzzle and Symfony HttpClient both work.
+Call the AddressZen API from PHP 8.3 or later with one typed method per API operation and read-only response objects. The SDK sends requests through the PSR-18 client already in the project, found by `php-http/discovery`, so Guzzle and Symfony HttpClient both work.
 
 ```bash
 composer require addresszen/sdk

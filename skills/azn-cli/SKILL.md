@@ -119,6 +119,7 @@ One bad key gives two codes: `not_found` from the key commands and `auth_failed`
 
 - **`user_token` is separate from `api_key`.** `keys details`, `keys usage`, `keys logs`, `keys update`, and all `configs` writes require both.
 - **`verify`, `email`, `phone` and `resolve` cost paid lookups.** `find` spends no lookup, but keys that autocomplete repeatedly without resolving are rate limited, then suspended: narrow with `--filter` rather than firing many queries.
+- **Test `email` and `phone` for free.** The test values `test@iddqd.org` and `+12025550100` return a fixed result at no cost; use them to check an integration.
 - **`--filter` / `--bias` keys are the API parameter names**, bias keys without `bias_`. A five digit ZIP is `postal_code_3`; `postal_code` is the full ZIP+4. An unknown key fails with `invalid_input` and lists the allowed keys in `details.allowed`.
 - **`verify` / `email` / `phone` batch mode emits CSV** unless `--json` is passed; a single query always emits JSON.
 - **Parse errors are JSON.** A missing argument (`azn find` with no query) returns `missing_argument`; an unknown option or command returns `invalid_input`.
@@ -135,8 +136,8 @@ azn verify "1600 Amphitheatre Pkwy, Mountain View, CA 94043"
 cat addresses.txt | azn verify --stdin
 
 # Validate an email or phone number
-azn email "support@example.com"
-azn phone "+12025550173" --carrier
+azn email "test@iddqd.org"
+azn phone "+12025550100" --carrier
 
 # Batch validate emails to a CSV
 cat emails.txt | azn email --stdin > emails.csv

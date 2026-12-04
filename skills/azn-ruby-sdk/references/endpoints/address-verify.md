@@ -46,7 +46,7 @@ def address_verify(
 | `tags:` | `String, Array<String>` | no | A comma separated list of tags to query over. |
 | `remove_firm:` | `Boolean, String` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. |
 | `context:` | `String` | no | Identify the country of the address to verify. Defaults to United States (USA) |
-| `zip_code:` | `String` | no | Specify the ZIP code of an address. The following formats are accepted: `81073-1119`, `810731119`, `81073`. |
+| `zip_code:` | `String` | no | Specify the ZIP code of an address. The following formats are accepted: `88310-5631`, `883105631`, `88310`. |
 | `city:` | `String` | no | City of an address. |
 | `state:` | `String` | no | State of an address. For the US, use the 2-letter state abbreviation. |
 
@@ -67,7 +67,7 @@ Pass these as keyword arguments too; the SDK sends them as the JSON body. A keyw
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query` | `String` | yes | Address input to verify. |
-| `zip_code` | `String` | no | Specify the ZIP code of an address. The following formats are accepted: `81073-1119`, `810731119`, `81073`. |
+| `zip_code` | `String` | no | Specify the ZIP code of an address. The following formats are accepted: `88310-5631`, `883105631`, `88310`. |
 | `city` | `String` | no | City of an address. |
 | `state` | `String` | no | State of an address. For the US, use the 2-letter state abbreviation. |
 

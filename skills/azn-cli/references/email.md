@@ -1,6 +1,6 @@
 # azn email
 
-Validate email addresses: `GET /emails`. Requires `api_key`. Each input counts as a paid lookup.
+Validate email addresses: `GET /emails`. Requires `api_key`. Each input counts as a paid lookup, except the test address `test@iddqd.org`, which always returns the response below at no cost.
 
 ## Usage
 
@@ -24,14 +24,14 @@ Exactly one of: `[query]`, `--file`, `--stdin`. Requests are tagged `cli`.
 
 ```json
 {
-  "query": "support@example.com",
+  "query": "test@iddqd.org",
   "response": {
     "result": {
       "result": "deliverable",
       "deliverable": true,
       "disposable": false,
       "free": false,
-      "role": true,
+      "role": false,
       "catchall": false,
       "suggestions": []
     }
@@ -53,7 +53,7 @@ A row that fails its lookup doesn't abort the batch: in CSV its `status` becomes
 
 ```bash
 # Single: is it deliverable?
-azn email "support@example.com" | jq -r .response.result.result
+azn email "test@iddqd.org" | jq -r .response.result.result
 
 # Batch to CSV
 cat emails.txt | azn email --stdin > emails.csv

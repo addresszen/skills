@@ -59,12 +59,12 @@ _None._
 | `context` | `str` | no | Limits search results, typically within a country. |
 | `limit` | `int` | no | Specifies the maximum number of records to retrieve. By default the limit is 10. Requesting a larger result set adds latency. A value above 100 is reduced to 100 without an error. |
 | `bias_lonlat` | `str` | no | Bias search to a geospatial circle determined by an origin and radius in meters. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in meters]. Only one geospatial bias may be provided. |
-| `bias_ip` | `bool \| Literal['true'] \| str` | no | Biases search based on approximate geolocation of IP address. Set `bias_ip=true` to enable. |
+| `bias_ip` | `bool \| Literal['true'] \| str` | no | Biases search based on approximate geolocation of IP address. Set to `true` to enable. |
 | `box` | `str` | no | Restrict search to a geospatial box determined by the "top-left" and "bottom-right" geolocations. Supply 4 comma separated values ordered `top_left_lon,top_left_lat,bottom_right_lon,bottom_right_lat`. The top-left longitude must be less than the bottom-right longitude, and the top-left latitude greater than the bottom-right latitude. A box which fails either check is ignored. Only one geospatial box can be provided. |
-| `postal_code` | `str` | no | Restrict results to addresses with a matching full postal code. Case, spaces and hyphens are ignored. For US addresses the full postal code is the nine digit ZIP+4 (`941021234`); filter on `postal_code_3` for a five digit ZIP. For UK addresses use `postcode`. |
+| `postal_code` | `str` | no | Restrict results to addresses with a matching full postal code. Case, spaces and hyphens are ignored. For US addresses the full postal code is the nine digit ZIP+4 (`941021234`); filter on `postal_code_3` for a five digit ZIP. |
 | `postal_code_2` | `str` | no | Restrict results to addresses whose postal code starts with the given segment. For US addresses this is the three digit ZIP prefix (sectional center), e.g. `941` for San Francisco. |
 | `postal_code_3` | `str` | no | Restrict results to addresses with a matching short postal code. For US addresses this is the five digit ZIP code. |
-| `city` | `str` | no | Restrict results to addresses in the named city, town or locality. Case, spaces and accents are ignored, so `San Francisco` and `sanfrancisco` match the same addresses. For UK addresses use `post_town`. |
+| `city` | `str` | no | Restrict results to addresses in the named city, town or locality. Case, spaces and accents are ignored, so `San Francisco` and `sanfrancisco` match the same addresses. |
 | `state` | `str` | no | Restrict results to addresses in the named state, province or region, e.g. `California`. Case and spaces are ignored. |
 | `state_code` | `str` | no | Restrict results to addresses with a matching state or region code, e.g. the two letter USPS state abbreviation `CA`. Case is ignored. |
 | `bias_postal_code` | `str` | no | Boost addresses with a matching full postal code (nine digit ZIP+4 for US addresses). Unmatched addresses still appear, ranked lower. |

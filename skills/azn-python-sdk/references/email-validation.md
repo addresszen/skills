@@ -6,7 +6,7 @@
 from addresszen import AddressZen
 
 with AddressZen("ak_test") as client:
-    email = client.email_validation(query="person@example.com")
+    email = client.email_validation(query="test@iddqd.org")
     print(email.result, email.deliverable, email.suggestions)
 ```
 
@@ -38,5 +38,7 @@ An `unknown` result sets every flag to `None`.
 ## Cost
 
 One lookup for a checked address. An `unknown` result is free, and so is a domain that does not resolve or has no MX records. The API rejects an address over 320 characters with an `APIError`.
+
+Use `test@iddqd.org` to test your integration. It always returns the same `deliverable` result, costs no lookup and needs no email validation licence.
 
 See [`email_validation`](https://docs.addresszen.com/docs/sdks/python/endpoints/email-validation) for the parameters.

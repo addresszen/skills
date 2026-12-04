@@ -54,7 +54,7 @@ Pass these as keys of `$body`.
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query` | `string` | yes | Address input to verify. |
-| `zip_code` | `string` | no | Specify the ZIP code of an address. The following formats are accepted: `81073-1119`, `810731119`, `81073`. |
+| `zip_code` | `string` | no | Specify the ZIP code of an address. The following formats are accepted: `88310-5631`, `883105631`, `88310`. |
 | `city` | `string` | no | City of an address. |
 | `state` | `string` | no | State of an address. For the US, use the 2-letter state abbreviation. |
 

@@ -147,6 +147,7 @@ See [`mcp.md`](./references/mcp.md) for tool arguments, errors and a raw request
 - **Rate limits** - each IP is rate limited at 30 requests per second. Tripping the limit returns a 503. Autocomplete adds its own limit of 3,000 requests per 5 minutes per key and IP, reported in the `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers. Codes `4021` and `4026` (HTTP 402) are different: `4021` is the key's own daily or monthly lookup limit and `4026` is the per-IP lookup limit, both set in your key settings
 - **Free find, paid retrieve** - suggestions cost nothing; retrieving one costs a lookup. Keys that find without ever retrieving are rate limited, then suspended
 - **Retrieve by `id`** - pass the suggestion's `id` to the retrieve endpoint. An `id` that resolves to no address returns `404` (code `4048`)
+- **Test email and phone** - `test@iddqd.org` on `/emails` and `+12025550100` on `/phone_numbers` (`%2B12025550100` in a URL) always return the same valid result. They cost no lookup and need no email or phone licence, so use them to test an integration
 - **Error responses** - all errors are JSON with a numeric `code` and human-readable `message`. Check codes before retrying - see [`error-codes.md`](./references/error-codes.md)
 
 ## Reference Layout

@@ -40,7 +40,7 @@ _None._
 | ---- | ---- | -------- | ----------- |
 | `api_key` | `string` | no | Your unique identifier that allows access to our APIs. Begins `ak_`. Available from your dashboard. |
 | `tags` | `string` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
-| `remove_firm` | `"true"` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. Set `remove_firm=true` to enable. Firm fields and the `native` record are unchanged. If removing the firm would leave no address lines, it is kept and the lines are returned unchanged. Building names are not removed. |
+| `remove_firm` | `"true"` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. Set to `true` to enable. Firm fields and the `native` record are unchanged. If removing the firm would leave no address lines, it is kept and the lines are returned unchanged. Building names are not removed. |
 | `context` | `string` | no | Identify the country of the address to verify. Defaults to United States (USA) |
 
 ## Request Body
@@ -50,18 +50,18 @@ _None._
     /**
      * Address input to verify.
      *
-     * If submitting a freeform address verification query, enter the full address. E.g. `query=123 Main St, Springfield, CO, 81073`
+     * For a freeform query, enter the full address, e.g. `1010 Cauthen Ln, Alamogordo, NM 88310`.
      *
      * Otherwise, query can be accompanied with the following address components:
      * - `zip_code`
      * - `city` and `state`
      *
-     * If you supply `zip_code`, or `city` and `state`, omit that information from `query` and use it for the first address line only. E.g. `query=123 Main St`
+     * If you supply `zip_code`, or `city` and `state`, omit that information from `query` and use it for the first address line only, e.g. `1010 Cauthen Ln`.
      *
      */
     query: string;
     /**
-     * Specify the ZIP code of an address. The following formats are accepted: `81073-1119`, `810731119`, `81073`.
+     * Specify the ZIP code of an address. The following formats are accepted: `88310-5631`, `883105631`, `88310`.
      *
      */
     zip_code?: string;
@@ -97,7 +97,7 @@ export const example = async () => {
   const client = createZenClient({ apiKey: "ak_test" });
   const { data } = await addressVerify({
     client,
-    body: { query: "123 Main St, Springfield, CO 81073" },
+    body: { query: "1010 Cauthen Ln, Alamogordo, NM 88310" },
   });
   return data;
 };
