@@ -38,6 +38,38 @@ A Management Key controls your account. Keep it in a secret store on your server
 
 The client is synchronous. From an async application, run calls in a worker thread with `asyncio.to_thread`.
 
+## Web apps
+
+Create one client when the app starts, share it across requests and close it on shutdown. One client is safe to share across threads: it keeps no state between requests, and its `httpx.Client` connection pool is thread-safe.
+
+This FastAPI app returns an empty list when the address has no match and a `502` for any API error. A no-match is a successful response with `match` set to `None`. FastAPI runs a plain `def` route in a worker thread, so the shared client serves requests in parallel.
+
+```python title="app.py"
+import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from addresszen import AddressZen, APIError
+from fastapi import FastAPI, HTTPException
+
+client = AddressZen(os.environ["ADDRESSZEN_API_KEY"])
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    yield
+    client.close()
+
+app = FastAPI(lifespan=lifespan)
+
+@app.get("/addresses")
+def addresses(query: str):
+    try:
+        result = client.address_verify(query=query)
+    except APIError:
+        raise HTTPException(status_code=502, detail="Upstream lookup failed")
+    return [] if result.match is None else [result]
+```
+
 ## User-Agent
 
 Every request carries `User-Agent: addresszen-python-sdk/<version> python/<python version>`, such as `addresszen-python-sdk/0.2.1 python/3.12.3`. The header holds no credentials or address data.

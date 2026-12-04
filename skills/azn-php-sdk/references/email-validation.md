@@ -39,7 +39,7 @@ An `UnknownEmail` has the same properties typed `null`, so an `instanceof Email`
 
 ## Suggested corrections
 
-Only when the domain does not resolve or publishes no MX records. Then `suggestions` can hold corrected addresses. The API does not validate them, so check one before you use it. Every other result returns an empty list.
+`suggestions` can hold corrected addresses only when the domain does not resolve or publishes no MX records. The API does not validate them, so check one before you use it. Every other result returns an empty list.
 
 ## Cost
 

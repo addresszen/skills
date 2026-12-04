@@ -48,7 +48,7 @@ An `Email` carries four more flags, each a `bool`:
 `res.Result.AsEmail()` returns nil for an `unknown` result, and `AsUnknownEmail()` returns it instead.
 
 ## Corrections
-Only when the domain does not resolve or publishes no MX records, `Suggestions` can hold corrected addresses. The API does not validate them, so check one before you use it. Every other result returns an empty list.
+`Suggestions` can hold corrected addresses only when the domain does not resolve or publishes no MX records. The API does not validate them, so check one before you use it. Every other result returns an empty list.
 
 ## Cost
 One lookup for a checked address. An `unknown` result is free, and so is a domain that does not resolve or has no MX records. The API rejects an address over 320 characters with an `*APIError`.

@@ -56,7 +56,7 @@ if ($result instanceof UsaVerifyMatch && $result->match instanceof UsaCassVerifi
 
 ## New API values
 
-Your integration keeps working. Fields with a fixed set of values, such as `dpv` on a CASS match or `result` on an email, are typed as that set for PHPStan and your IDE, but the SDK does not check them at runtime. A value added to the API after your SDK version arrives as a plain string, so compare against the values you handle and fall through for the rest. A field the API adds is left out of the object, `toArray()` and array access until an SDK version that knows it. The exception is `native`: a record from an unknown dataset is kept whole, as an array.
+A new value does not break your integration. Fields with a fixed set of values, such as `dpv` on a CASS match or `result` on an email, are typed as that set for PHPStan and your IDE, but the SDK does not check them at runtime. A value added to the API after your SDK version arrives as a plain string, so compare against the values you handle and fall through for the rest. A field the API adds is left out of the object, `toArray()` and array access until an SDK version that knows it. The exception is `native`: a record from an unknown dataset is kept whole, as an array.
 
 ## Missing fields
 

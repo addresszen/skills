@@ -81,6 +81,20 @@ Each entry in `Contexts` has `ISO3` (the `Context` code), `ISO2`, `Description` 
 ## Retrieve the full address
 Pass the hit's `ID` to `RetrieveAddress()`. The result is an `Address` in one US-shaped format, whatever the country: `Line1`, `Line2`, `LastLine`, `City`, `State`, `ZipCode`, `ZipPlus4Code`, `CountryISO` and the other standard fields. A field the country's dataset does not carry is an empty string. See [responses](https://docs.addresszen.com/docs/sdks/go/responses) for how to read it.
 
+The hit for `1010 Cauthen Ln` retrieves these values:
+
+| Field | Value |
+| --- | --- |
+| `Line1` | `1010 Cauthen Ln` |
+| `LastLine` | `Alamogordo NM 88310-5631` |
+| `City` | `Alamogordo` |
+| `State` | `New Mexico`, the full name |
+| `StateAbbreviation` | `NM` |
+| `ZipCode` | `88310`, five digits |
+| `ZipPlus4Code` | `88310-5631`, the full ZIP+4 |
+
+Address verification differs: its `State` is `NM` and its `ZipCode` is the full ZIP+4.
+
 `Dataset` names the source. A United States address comes from `usps` and has no native record, so its `Native` is nil. An address from another country's dataset carries that dataset's raw record in `Native`, so check it before reading dataset-specific fields.
 
 ```go title="native.go"

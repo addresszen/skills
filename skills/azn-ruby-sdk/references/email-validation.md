@@ -36,7 +36,7 @@ An `Email` carries four more flags, each `true` or `false`:
 
 ## Suggested corrections
 
-Only when the domain does not resolve or publishes no MX records. Then `suggestions` can hold corrected addresses. The API does not validate them, so check one before you use it. Every other result returns an empty array.
+`suggestions` can hold corrected addresses only when the domain does not resolve or publishes no MX records. The API does not validate them, so check one before you use it. Every other result returns an empty array.
 
 ## Cost
 

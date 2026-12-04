@@ -66,6 +66,20 @@ Each entry in `contexts` has `iso_3` (the `context` code), `iso_2`, `description
 
 Pass a hit from `find` to `retrieve`, which calls [`retrieveAddress`](https://docs.addresszen.com/docs/sdks/typescript/endpoints/retrieve-address) at once, without a debounce. Finding suggestions does not draw on your balance. Retrieving an address costs one lookup. The API rate limits, then suspends, keys that find suggestions without retrieving any.
 
+The hit for `1010 Cauthen Ln` retrieves these values:
+
+| Field | Value |
+| --- | --- |
+| `line_1` | `1010 Cauthen Ln` |
+| `last_line` | `Alamogordo NM 88310-5631` |
+| `city` | `Alamogordo` |
+| `state` | `New Mexico`, the full name |
+| `state_abbreviation` | `NM` |
+| `zip_code` | `88310`, five digits |
+| `zip_plus_4_code` | `88310-5631`, the full ZIP+4 |
+
+Address verification differs: its `state` is `NM` and its `zip_code` is the full ZIP+4.
+
 ## Address format by country
 
 `retrieve` returns every address in one US-shaped format, whatever the country: up to two address lines and US field names such as `zip_code`, `state` and `city`. A field the country's dataset does not carry is an empty string. `dataset` names the source, and `native` carries the dataset's raw record for every dataset except `usps`.

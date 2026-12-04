@@ -42,21 +42,27 @@ def address_verify(
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `keywords` | `keyword arguments` | yes | One per [query parameter](#query-parameters) and [body field](#request-body), named as the API names them. A keyword left out or `nil` is not sent. |
+| `query:` | `String` | yes | Address input to verify. |
+| `tags:` | `String, Array<String>` | no | A comma separated list of tags to query over. |
+| `remove_firm:` | `Boolean, String` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. |
+| `context:` | `String` | no | Identify the country of the address to verify. Defaults to United States (USA) |
+| `zip_code:` | `String` | no | Specify the ZIP code of an address. The following formats are accepted: `81073-1119`, `810731119`, `81073`. |
+| `city:` | `String` | no | City of an address. |
+| `state:` | `String` | no | State of an address. For the US, use the 2-letter state abbreviation. |
 
 ## Query Parameters
 
-Pass these as keyword arguments.
+Pass these as keyword arguments. A keyword left out or `nil` is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `tags` | `String, Array<String>` | no | A comma separated list of tags to query over. |
-| `remove_firm` | `String` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. |
+| `remove_firm` | `Boolean, String` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. |
 | `context` | `String` | no | Identify the country of the address to verify. Defaults to United States (USA) |
 
 ## Request Body
 
-Pass these as keyword arguments too; the SDK sends them as the JSON body.
+Pass these as keyword arguments too; the SDK sends them as the JSON body. A keyword left out or `nil` is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |

@@ -11,7 +11,7 @@ gem install addresszen
 Or add it to your Gemfile:
 
 ```ruby title="Gemfile"
-gem "addresszen"
+gem "addresszen", "~> 0.1"
 ```
 
 ## Create a client

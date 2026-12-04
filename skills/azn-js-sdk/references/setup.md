@@ -54,6 +54,29 @@ A client used only for key operations needs no `apiKey`:
 const client = createZenClient({ userToken: process.env.MANAGEMENT_KEY });
 ```
 
+## Web apps
+
+Create one client per server process, at module scope, and share it across requests. The client holds only its options and makes each request with `fetch`, so concurrent requests can share it safely.
+
+This Next.js route handler returns an empty list when the address has no match and a `502` for any API error. A no-match is a successful response with `match` set to `null`.
+
+```ts title="app/api/addresses/route.ts"
+import { ApiError, addressVerify, createZenClient } from "@addresszen/sdk";
+
+const client = createZenClient({ apiKey: process.env.ADDRESSZEN_API_KEY });
+
+export async function GET(request: Request) {
+  const query = new URL(request.url).searchParams.get("query") ?? "";
+  try {
+    const { data } = await addressVerify({ client, body: { query } });
+    return Response.json(data.result.match === null ? [] : [data.result]);
+  } catch (error) {
+    if (!(error instanceof ApiError)) throw error;
+    return Response.json({ error: "Upstream lookup failed" }, { status: 502 });
+  }
+}
+```
+
 ## Dependencies
 
 The root package has no runtime dependencies. Install `@tanstack/react-query` or `@tanstack/preact-query` only when using the matching [adapter](https://docs.addresszen.com/docs/sdks/typescript/react#tanstack-query).

@@ -46,6 +46,20 @@ Each entry in `contexts` has `iso_3` (the `context:` code), `iso_2`, `descriptio
 
 Pass the hit's `id` to `retrieve_address`. The result is an `Address` in one US-shaped format, whatever the country: `line_1`, `line_2`, `last_line`, `city`, `state`, `zip_code`, `zip_plus_4_code`, `country_iso` and the other standard fields. A field the country's dataset does not carry is an empty string. See [responses](https://docs.addresszen.com/docs/sdks/ruby/responses) for how to read it.
 
+The hit for `1010 Cauthen Ln` retrieves these values:
+
+| Field | Value |
+| --- | --- |
+| `line_1` | `1010 Cauthen Ln` |
+| `last_line` | `Alamogordo NM 88310-5631` |
+| `city` | `Alamogordo` |
+| `state` | `New Mexico`, the full name |
+| `state_abbreviation` | `NM` |
+| `zip_code` | `88310`, five digits |
+| `zip_plus_4_code` | `88310-5631`, the full ZIP+4 |
+
+Address verification differs: its `state` is `NM` and its `zip_code` is the full ZIP+4.
+
 `dataset` names the source. A United States address comes from `usps` and has no native record, so its `native` is `nil`. An address from another country's dataset carries that dataset's raw record in `native`; see [native records](https://docs.addresszen.com/docs/sdks/ruby/responses#native-records).
 
 ## Cost

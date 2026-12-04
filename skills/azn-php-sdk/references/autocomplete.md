@@ -48,6 +48,20 @@ Each entry in `contexts` has `iso3` (the `context` code), `iso2`, `description` 
 
 Pass the hit's `id` to `retrieveAddress()`. The result is an `Address` in one US-shaped format, whatever the country: `line1`, `line2`, `lastLine`, `city`, `state`, `zipCode`, `zipPlus4Code`, `countryIso` and the other standard fields. A field the country's dataset does not carry is an empty string. See [responses](https://docs.addresszen.com/docs/sdks/php/responses) for how to read it.
 
+The hit for `1010 Cauthen Ln` retrieves these values:
+
+| Field | Value |
+| --- | --- |
+| `line1` | `1010 Cauthen Ln` |
+| `lastLine` | `Alamogordo NM 88310-5631` |
+| `city` | `Alamogordo` |
+| `state` | `New Mexico`, the full name |
+| `stateAbbreviation` | `NM` |
+| `zipCode` | `88310`, five digits |
+| `zipPlus4Code` | `88310-5631`, the full ZIP+4 |
+
+Address verification differs: its `state` is `NM` and its `zipCode` is the full ZIP+4.
+
 `dataset` names the source. A United States address comes from `usps` and has no native record, so its `native` is `null`. An address from another country's dataset carries that dataset's raw record in `native`; see [native records](https://docs.addresszen.com/docs/sdks/php/responses#native-records).
 
 ## Cost
