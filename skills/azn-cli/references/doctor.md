@@ -48,7 +48,13 @@ No flags beyond the global ones. It checks the key that `--api-key`, `AZN_API_KE
 | `Key reports unusable` | The key is unusable and its balance, limits and allowed URLs do not explain it | Contact support |
 | `Could not read key details` | The user token was rejected | Check `AZN_USER_TOKEN` |
 
-Balance and limit diagnoses need a user token. Without one, `doctor` reports only whether the key is usable and adds a warning.
+Balance and limit diagnoses need a user token. Without one, `doctor` reports only whether the key is usable. When the API accepts the key, it also adds this warning:
+
+```
+No user token set: run `azn auth login --api-key <key> --user-token <token>` or set AZN_USER_TOKEN to check balance, limits, and full key status.
+```
+
+A key the API refused or could not check gets no token warning: fix the key first, since a token cannot help a key that does not work.
 
 ## A failing key
 

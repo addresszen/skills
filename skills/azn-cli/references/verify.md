@@ -76,6 +76,8 @@ Exactly one of: `[query]`, `--file`, `--stdin`. Requests are tagged `cli`.
 query,status,confidence,fit,match_information,address_line_one,address_line_two,city,state,zip_code,country_iso_2,query_city,query_state,query_zip_code
 ```
 
+The CSV follows RFC 4180: fields with commas or quotes are quoted, and every row ends in CRLF (`\r\n`), which Excel expects. Line tools such as `cut`, `awk` and `grep` see the `\r` at the end of the last field, so strip it first (`tr -d '\r'`) or read the file with a CSV parser.
+
 A row that fails its lookup doesn't abort the batch: in CSV its `status` becomes `Error: <message>`; in JSON its entry is `{ query, error: { code, message } }`. The batch still exits `0`; filter on `status` or the `error` key to find failures. Auth/permission failures (`auth_failed`, `forbidden`) are the exception: they abort the whole run.
 
 ## Unverified addresses
@@ -104,11 +106,42 @@ An address that does not verify is not an error. The response is still code `200
 }
 ```
 
-Treat a row as unverified when `count` is `0`. `match_information` gives the reason, such as `House number missing` or `Address not found`. Above `confidence` 0 there is no absolute threshold; decide per your dataset.
+Treat a row as unverified when `count` is `0` or `match` is `null`. `match_information` gives the reason, such as `House number missing` or `Address not found`. Above `confidence` 0 there is no absolute threshold; decide per your dataset.
+
+## Partial matches
+
+A verified row (`count` of `1`) can still be incomplete. `match.dpv`, the USPS delivery point validation code, says how much of the address USPS confirmed:
+
+| `match.dpv` | Meaning | Class the row as |
+|---|---|---|
+| `Y` | Street address and any unit confirmed | Verified |
+| `D` | Street address confirmed, unit missing: the building has units and the input named none | Partial: ask for the unit |
+| `S` | Street address confirmed, the unit given is wrong or not needed | Partial: check or drop the unit |
+| `N` | Not confirmed as a delivery point | Unverified |
+| empty | Not checked: the address did not match to a ZIP+4 | Unverified |
+
+`match_information` describes the same outcome in words, for example `Address verified (default ZIP+4, missing unit details)` for a `D` row. Its wording may change, so key your logic on `dpv`, not the sentence. `match.dpv_vacant` of `Y` marks a confirmed address that is vacant.
+
+The batch CSV has no `dpv` column. To classify a batch, run it with `--json` and read `.response.result.match.dpv`:
+
+```bash
+cat addresses.txt | azn verify --stdin --json \
+  | jq -r '.results[] | [.query, (.response.result.match.dpv // "")] | @tsv'
+```
 
 ## Retry with hints
 
 An address with no state or ZIP code often fails where the same address with a hint verifies. `400 Broad St, Seattle` returns `Address not found`; the same query with `--state WA` verifies as `400 Broad St, Seattle, WA 98109-4607`. Each retry costs a lookup, so retry only the unverified rows and only when you know the city, state or ZIP code from another column.
+
+| `match_information` | Try |
+|---|---|
+| `Address not found` | Add `--state` or `--zip` from another column, and check the street name's spelling |
+| `House number missing` | Get the house number: the street alone cannot verify |
+| `House number not valid for this street` | The street exists but not that number. Check the number at source, or list valid numbers with `azn find "<street>" --filter postal_code_3=<zip>`, which spends no lookup |
+| `Invalid city, state or ZIP code` | The city, state and ZIP code disagree. Retry with only the hint you trust most, usually `--zip` |
+| `Address could not be parsed` | The input is not one address line. Put the street in the query and the city, state and ZIP code in `--city`, `--state` and `--zip` |
+
+The wording of these reasons may change. Use them to choose a retry, not as values to store.
 
 ## Agent patterns
 

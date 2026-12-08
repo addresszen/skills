@@ -1,9 +1,4 @@
---- 
-sidebar_label: 'Set Default Country' 
-title: 'Setting the default country' 
---- 
-
-import { LiveCodes } from "@site/src/components/livecodes";
+# Setting the default country
 
 Disable the country detection on Address Lookup and set the default country. 
 

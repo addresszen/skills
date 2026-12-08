@@ -1,6 +1,13 @@
 # azn auth
 
-Manage stored credentials at `~/.config/addresszen/credentials.json` (or `%APPDATA%\addresszen\credentials.json` on Windows, or `$XDG_CONFIG_HOME/addresszen/...` if set). The file is written with mode `0600`.
+Manage stored credentials in `credentials.json`, written with mode `0600`. The directory is the first of:
+
+1. `$AZN_CONFIG_DIR`, used as is
+2. `$XDG_CONFIG_HOME/addresszen`
+3. `%APPDATA%\addresszen` on Windows
+4. `~/.config/addresszen`
+
+Set `AZN_CONFIG_DIR` to keep credentials per project or out of your home directory, for example in CI or a sandbox. `azn doctor` reports the path in use as `config.path`.
 
 ## `azn auth login`
 

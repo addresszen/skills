@@ -91,7 +91,7 @@ Returns the resolved address as `result`, in US format for addresses in any coun
 }
 ```
 
-Outside the US the same fields carry the local address. The full postal code is in `zip_plus_4_code`, `zip_code` and `plus_4_code` are empty, and `state` holds the province or region. The country's own record is under `result.native`, documented on each dataset page; for Canada it includes `civic_no`, `mail_postal_code`, `latitude` and `longitude`.
+Outside the US the same fields carry the local address. The full postal code is in `zip_plus_4_code`, and `state` holds the province or region. `zip_code`, `plus_4_code`, `last_line` and `county` are empty: compose the last line yourself from `city`, `state_abbreviation` and `zip_plus_4_code`, for example `Toronto ON M5V 3M9`. The country's own record is under `result.native`, documented on each dataset page; for Canada it includes `civic_no`, `mail_postal_code`, `latitude` and `longitude`.
 
 ```json
 {
