@@ -8,6 +8,7 @@ Verify and standardize US addresses against USPS CASS-certified data: `POST /ver
 azn verify [options] [query]
 azn verify --file input.txt
 azn verify --stdin
+azn verify --file orders.csv --column address
 ```
 
 | Flag | Description |
@@ -15,6 +16,7 @@ azn verify --stdin
 | `-f, --file <path>` | Read one address per line |
 | `--stdin` | Read one address per line from stdin |
 | `-o, --out <path>` | Write CSV to a file (batch mode only) |
+| `--column <name>` | Read `--file` or `--stdin` as CSV with a header row, taking each address from this column |
 | `--city <city>` | City hint to disambiguate the match |
 | `--state <state>` | State hint to disambiguate the match |
 | `--zip <zip>` | ZIP code hint to disambiguate the match |
@@ -70,10 +72,10 @@ Exactly one of: `[query]`, `--file`, `--stdin`. Requests are tagged `cli`.
 | `match` | The USPS record: delivery point validation (`dpv`, `dpv_vacant`, `dpv_cmra`), `carrier_route`, `county`, `rdi`, coordinates and the parsed address parts. `null` when nothing matched |
 | `query_city`, `query_state`, `query_zip_code` | The `--city`, `--state` and `--zip` hints sent |
 
-**Multiple inputs** (file or stdin) emit CSV by default; pass `--json` for the `{ count, results: [{ query, response }] }` shape. Rows keep the order of the input, so join results back to other columns by position. CSV columns:
+**Multiple inputs** (file or stdin) emit CSV by default; pass `--json` for the `{ count, results: [{ query, response }] }` shape. Rows keep the order of the input. With `--column`, each CSV row starts with the input's other columns, in their order, and each JSON result carries them as `input`, so no join is needed. A blank address cell returns `Error: Empty query` and spends no lookup. CSV columns:
 
 ```
-query,status,confidence,fit,match_information,address_line_one,address_line_two,city,state,zip_code,country_iso_2,query_city,query_state,query_zip_code
+query,status,confidence,fit,match_information,address_line_one,address_line_two,city,state,zip_code,country_iso_2,query_city,query_state,query_zip_code,dpv,dpv_vacant,record_type
 ```
 
 The CSV follows RFC 4180: fields with commas or quotes are quoted, and every row ends in CRLF (`\r\n`), which Excel expects. Line tools such as `cut`, `awk` and `grep` see the `\r` at the end of the last field, so strip it first (`tr -d '\r'`) or read the file with a CSV parser.
@@ -122,12 +124,7 @@ A verified row (`count` of `1`) can still be incomplete. `match.dpv`, the USPS d
 
 `match_information` describes the same outcome in words, for example `Address verified (default ZIP+4, missing unit details)` for a `D` row. Its wording may change, so key your logic on `dpv`, not the sentence. `match.dpv_vacant` of `Y` marks a confirmed address that is vacant.
 
-The batch CSV has no `dpv` column. To classify a batch, run it with `--json` and read `.response.result.match.dpv`:
-
-```bash
-cat addresses.txt | azn verify --stdin --json \
-  | jq -r '.results[] | [.query, (.response.result.match.dpv // "")] | @tsv'
-```
+The batch CSV ends with `dpv`, `dpv_vacant` and `record_type`, so a batch can be classified from the CSV alone. They are empty when nothing matched or the match is outside the US.
 
 ## Retry with hints
 
@@ -154,6 +151,9 @@ azn verify "400 Broad St, Seattle" --state WA
 
 # Batch to CSV
 cat messy.txt | azn verify --stdin > verified.csv
+
+# CSV in, CSV out: order_id and other columns come first in each row
+azn verify --file orders.csv --column address --out verified.csv
 
 # Batch to JSON, keep confident matches
 cat messy.txt | azn verify --stdin --json \

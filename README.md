@@ -13,6 +13,7 @@ A collection of skills for AI coding agents (Claude Code, Cursor, Codex) providi
 - **`azn-php-sdk`** - integrating `addresszen/sdk` on Packagist, the PHP SDK, and its Symfony bundle and Laravel package: one typed method and read-only response class for every API operation: US address verification, autocomplete, email and phone validation, keys and licensees.
 - **`azn-ruby-sdk`** - integrating `addresszen` on RubyGems, the Ruby SDK: one method with keyword arguments and a response class with a reader per field for every API operation: US address verification, autocomplete, email and phone validation, keys and licensees.
 - **`azn-go-sdk`** - integrating `go.addresszen.com/sdk`, the Go SDK: typed methods and structs for every API operation on the standard library alone: US address verification, autocomplete, email and phone validation, keys and licensees.
+- **`azn-dotnet-sdk`** - integrating `AddressZen` on NuGet, the .NET SDK: one typed `…Async` method and response class for every API operation, with `HttpClient` and `IHttpClientFactory` support: US address verification, autocomplete, email and phone validation, keys and licensees.
 
 ## Install
 

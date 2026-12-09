@@ -23,7 +23,7 @@ The address goes in the first argument, the request body. Query parameters, such
 
 ## Read a match
 
-A `UsaVerifyMatch`. The standardized address is at the top level, in `addressLineOne`, `addressLineTwo`, `city`, `state` and `zipCode`. The full USPS record behind it is in `match`, a `UsaCassVerifiedAddress`. The ZIP+4 is in the top-level `zipCode`, such as `88310-5631` for the example above. Read it there, not from `match->zipPlus4Code`, which can be `null` on a match. The [API reference](https://docs.addresszen.com/docs/api/address-verify) lists every field, including county, congressional district, time zone and coordinates.
+A match is a `UsaVerifyMatch`. The standardized address is at the top level, in `addressLineOne`, `addressLineTwo`, `city`, `state` and `zipCode`. The full USPS record behind it is in `match`, a `UsaCassVerifiedAddress`. The ZIP+4 is in the top-level `zipCode`, such as `88310-5631` for the example above. Read it there, not from `match->zipPlus4Code`, which can be `null` on a match. The [API reference](https://docs.addresszen.com/docs/api/address-verify) lists every field, including county, congressional district, time zone and coordinates.
 
 ## Check deliverability
 

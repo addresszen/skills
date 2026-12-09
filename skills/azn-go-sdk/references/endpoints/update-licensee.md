@@ -59,6 +59,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strings"
 
 	addresszen "go.addresszen.com/sdk"
 )
@@ -67,11 +68,11 @@ func main() {
 	client := addresszen.NewClient("ak_test",
 		addresszen.WithManagementKey(os.Getenv("AZN_MANAGEMENT_KEY")))
 	res, err := client.UpdateLicensee(context.Background(), "ak_test", "YOUR_LICENSEE_KEY", addresszen.UpdateLicenseeBody{
-		Name: new("Acme Inc"),
+		Whitelist: new([]string{"https://www.example.com"}),
 	})
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(res.Result.Name)
+	fmt.Println(strings.Join(res.Result.Whitelist, ", "))
 }
 ```

@@ -19,7 +19,7 @@ azn phone --stdin
 
 Exactly one of: `[query]`, `--file`, `--stdin`. Requests are tagged `cli`.
 
-Send every number with its country code, for example `+12025550100`. The API takes no country parameter, so it cannot place a national-format number such as `(202) 555-0100`: it returns `"valid": false`, exactly as for junk input, and still costs a lookup. Normalise national numbers before sending them: prefix `+1` to a 10-digit US or Canadian number, so `(202) 555-0100` becomes `+12025550100`.
+Send every number with its country code, for example `+12025550100`. The API takes no country parameter, so it cannot place a national-format number such as `(202) 555-0100`: it returns `"valid": false`, exactly as for junk input, and still costs a lookup. Normalize national numbers before sending them: prefix `+1` to a 10-digit US or Canadian number, so `(202) 555-0100` becomes `+12025550100`.
 
 ## Output
 

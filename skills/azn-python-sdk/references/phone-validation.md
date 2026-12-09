@@ -39,6 +39,6 @@ Pass `current_carrier="true"` to fill `current_carrier` too. Numbers can move be
 
 One lookup per request, including a number that is invalid or fails to parse.
 
-Use `+12025550100` to test your integration. It always returns the same result, a valid US mobile number on `Test Network`, costs no lookup and needs no phone validation licence.
+Use `+12025550100` to test your integration. It always returns the same result, a valid US mobile number on `Test Network`, costs no lookup and needs no phone validation license.
 
 See [`phone_number_validation`](https://docs.addresszen.com/docs/sdks/python/endpoints/phone-number-validation) for the parameters.

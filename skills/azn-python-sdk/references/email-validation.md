@@ -39,6 +39,6 @@ An `unknown` result sets every flag to `None`.
 
 One lookup for a checked address. An `unknown` result is free, and so is a domain that does not resolve or has no MX records. The API rejects an address over 320 characters with an `APIError`.
 
-Use `test@iddqd.org` to test your integration. It always returns the same `deliverable` result, costs no lookup and needs no email validation licence.
+Use `test@iddqd.org` to test your integration. It always returns the same `deliverable` result, costs no lookup and needs no email validation license.
 
 See [`email_validation`](https://docs.addresszen.com/docs/sdks/python/endpoints/email-validation) for the parameters.

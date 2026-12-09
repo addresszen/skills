@@ -89,7 +89,7 @@ Missing api_key → error code `missing_api_key`. Missing user_token on a comman
 |---|---|
 | `azn auth` | `login`, `logout`, `whoami` |
 | `azn keys` | `get`, `context`, `details`, `datasets {update}`, `update`, `usage`, `logs`, `configs {list,get,create,update,delete}` |
-| `azn verify` | Verify one US address, a file, or stdin |
+| `azn verify` | Verify one US address, a file, stdin, or a CSV column (`--column`) |
 | `azn email` | Validate one email, a file, or stdin |
 | `azn phone` | Validate one phone number, a file, or stdin |
 | `azn find` / `resolve` | Autocomplete with `--filter`, `--bias` and `--limit`, then resolve a suggestion id to a full address (paired; see `find.md`) |
