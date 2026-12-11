@@ -16,14 +16,12 @@ def regenerate_licensee_key(key, licensee)
 
 ## Arguments
 
+Path parameters are positional. Names ending in `:` are keyword arguments, sent as query parameters or, for a request body, as JSON body fields. A keyword left out or `nil` is not sent.
+
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `String` | yes | The API Key. Begins `ak_`. |
 | `licensee` | `String` | yes | Uniquely identifies a licensee. |
-
-## Query Parameters
-
-_None._
 
 ## Response
 

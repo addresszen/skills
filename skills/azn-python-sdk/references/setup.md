@@ -2,8 +2,12 @@
 
 Install `addresszen` from PyPI, create one `AddressZen` client with your API key and reuse it for every request.
 
+Requires Python 3.12 or later. Releases are tested on Python 3.12 to 3.15.
+
 ```bash
 pip install addresszen
+poetry add addresszen
+uv add addresszen
 ```
 
 ```python title="client.py"

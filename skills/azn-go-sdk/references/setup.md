@@ -7,6 +7,8 @@ Add `go.addresszen.com/sdk` to your module, then create a client with your API k
 go get go.addresszen.com/sdk
 ```
 
+On an older Go, `go get` downloads Go 1.26 under the default `GOTOOLCHAIN=auto` and raises the `go` line in your `go.mod` to 1.26. With `GOTOOLCHAIN=local`, install Go 1.26 first.
+
 ## Create a client
 Pass your API key to `NewClient()`. The package name is `addresszen`, so import it under that name.
 
@@ -52,7 +54,7 @@ import (
 
 func main() {
 	client := addresszen.NewClient("ak_test",
-		addresszen.WithManagementKey(os.Getenv("AZN_MANAGEMENT_KEY")))
+		addresszen.WithManagementKey(os.Getenv("ADDRESSZEN_MANAGEMENT_KEY")))
 	details, err := client.KeyDetails(context.Background(), "ak_test")
 	if err != nil {
 		log.Fatal(err)
@@ -105,6 +107,48 @@ func main() {
 	if m := res.Result.AsUsaVerifyMatch(); m != nil {
 		fmt.Println(m.ZipCode)
 	}
+}
+```
+
+## Web apps
+
+Create one client when the server starts and share it across handlers. Pass the request's context, so a call stops when the browser drops the request.
+
+This `net/http` server returns an empty list when the address has no match and a `502` for any API error. A no-match is a successful response whose result is a `UsaVerifyNoMatch`. For suggestions as the user types, see [server-side typeahead](https://docs.addresszen.com/docs/sdks/go/autocomplete#server-side-typeahead).
+
+```go title="main.go"
+package main
+
+import (
+	"encoding/json"
+	"log"
+	"net/http"
+	"os"
+
+	addresszen "go.addresszen.com/sdk"
+)
+
+var client = addresszen.NewClient(os.Getenv("ADDRESSZEN_API_KEY"))
+
+func main() {
+	http.HandleFunc("GET /addresses", addresses)
+	log.Fatal(http.ListenAndServe(":8080", nil))
+}
+
+func addresses(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	body := addresszen.AddressVerifyBody{Query: r.URL.Query().Get("query")}
+	res, err := client.AddressVerify(r.Context(), body, nil)
+	if err != nil {
+		w.WriteHeader(http.StatusBadGateway)
+		_, _ = w.Write([]byte(`{"error":"Upstream lookup failed"}`))
+		return
+	}
+	if res.Result.AsUsaVerifyNoMatch() != nil {
+		_, _ = w.Write([]byte("[]"))
+		return
+	}
+	_ = json.NewEncoder(w).Encode([]any{res.Result})
 }
 ```
 

@@ -36,11 +36,12 @@ foreach (var country in key.Contexts)
     Console.WriteLine($"{country.Emoji} {country.Description} {country.Iso3}");
 }
 
-var context = key.Context.AsString() is { Length: > 0 } current ? current : key.Contexts[0].Iso3;
+// Context follows your server's IP address, so search the user's choice, defaulting to the US.
+var context = "USA";
 var hits = (await client.FindAddressAsync(new FindAddressParams { Query = "1010 Cauthen Ln", Context = context })).Result.Hits;
 ```
 
-Each entry in `Contexts` has `Iso3` (the `Context` code), `Iso2`, `Description` and `Emoji`. `Context` is the licensed country that best matches the IP address the request came from, or empty when none does. When the SDK runs on your server, that is your server's address, so take the user's choice over it.
+Each entry in `Contexts` has `Iso3` (the `Context` code), `Iso2`, `Description`, `Emoji` and `Rgeo`. `Rgeo` says whether the API offers reverse geolocation, finding addresses near a point, in that country. Autocomplete does not use it, so a country picker can ignore it. `Context` is the licensed country that best matches the IP address the request came from, or empty when none does. When the SDK runs on your server, that is your server's address, so take the user's choice over it.
 
 ## Retrieve the full address
 Pass the hit's `Id` to `RetrieveAddressAsync()`. The result is an `Address` in one US-shaped format, whatever the country: `Line1`, `Line2`, `LastLine`, `City`, `State`, `ZipCode`, `ZipPlus4Code`, `CountryIso` and the other standard fields. A field the country's dataset does not carry is an empty string. See [responses](https://docs.addresszen.com/docs/sdks/dotnet/responses) for how to read it.

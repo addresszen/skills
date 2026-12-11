@@ -18,7 +18,7 @@ if ($phone instanceof PhoneNumber) {
 
 The number must include its country code: `+1` for the US and Canada, `+44` for the UK, `+81` for Japan. Your key needs phone validation enabled.
 
-## Read the result
+## Result
 
 A valid number returns a `PhoneNumber` with `valid` `true` and:
 
@@ -36,7 +36,7 @@ An invalid number returns an `InvalidPhoneNumber` with `valid` `false` and every
 
 ## Current network
 
-Add `'current_carrier' => 'true'` alongside `query` to fill `currentCarrier` as well. Pass the string `'true'`, not PHP `true`. A number can move to another network, so `originalCarrier` alone can be out of date. Without the flag, `currentCarrier` is still a `Carrier`, with every property `null`. The extra check can be slow on some networks, so allow for it in your [request timeout](https://docs.addresszen.com/docs/sdks/php/setup#set-a-request-timeout).
+Add `'current_carrier' => 'true'` alongside `query` to fill `currentCarrier` as well. Pass the string `'true'`, not PHP `true`. A number can move to another network, so `originalCarrier` alone can be out of date. Without the flag, `currentCarrier` is still a `Carrier`, with every property `null`. The extra check can be slow on some networks, so allow for it in your [request timeout](https://docs.addresszen.com/docs/sdks/php/setup#request-timeout).
 
 ## Cost
 

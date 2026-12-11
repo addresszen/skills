@@ -117,6 +117,14 @@ Use `verify_address` first: the model usually holds the whole address. Fall back
 
 See [`mcp.md`](./references/mcp.md) for tool arguments, errors and a raw request.
 
+### Documentation MCP server
+
+`https://docs.addresszen.com/mcp` is a second MCP server that searches and reads these docs: `search_docs`, then `get_doc` with a result's URL. No key, no cost, and any MCP client connects, not only `2026-07-28` ones. Connect it while writing an integration to check an endpoint, a parameter or an error code against the current docs:
+
+```bash
+claude mcp add --transport http addresszen-docs https://docs.addresszen.com/mcp
+```
+
 ## Filters, Biases and Context
 
 - **`context`** - each search runs in one country. A missing or unrecognized `context` falls back to your account default. Example: `context=USA`

@@ -23,7 +23,7 @@ public function retrieveLicensee(string $key, string $licensee): LicenseeRespons
 | `$key` | `string` | yes | The API Key. Begins `ak_`. |
 | `$licensee` | `string` | yes | Uniquely identifies a licensee. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 

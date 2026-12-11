@@ -23,10 +23,10 @@ Task<UsaResolveAddressResponse> RetrieveAddressAsync(string address, RetrieveAdd
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `address` | `string` | yes | ID of address suggestion provided by the API to fully retrieve. |
-| `query` | `RetrieveAddressParams` | no | Query parameters. Fields under [Query Parameters](#query-parameters). |
+| `query` | `RetrieveAddressParams` | no | Query parameters. Fields under [Query parameters](#query-parameters). |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 Set these on the `query` argument. Each property is the name in PascalCase, such as `PostTown` for `post_town`; required fields are constructor arguments.
 

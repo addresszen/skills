@@ -18,13 +18,13 @@ See the [API reference](https://docs.addresszen.com/docs/api/retrieve-address) f
 import { retrieveAddress } from "@addresszen/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `address` | `string` | yes | ID of address suggestion provided by the API to fully retrieve. |
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -34,7 +34,7 @@ import { retrieveAddress } from "@addresszen/sdk";
 | `tags` | `string` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
 | `remove_firm` | `"true"` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. Set to `true` to enable. Firm fields and the `native` record are unchanged. If removing the firm would leave no address lines, it is kept and the lines are returned unchanged. Building names are not removed. |
 
-## Response Type
+## Response type
 
 ```ts
 import type { RetrieveAddressResponse } from "@addresszen/sdk";

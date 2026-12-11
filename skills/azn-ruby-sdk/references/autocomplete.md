@@ -20,9 +20,9 @@ Call `find_address` with the partial address as `query:`. The response holds `re
 
 It takes every other [`find_address`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/find-address) keyword too: `limit:`, `context:` and the filters and biases, such as `state_code:`, `postal_code:` or `bias_lonlat:`. Filters restrict results and biases promote them. Pass several terms for one filter as a comma-separated string, such as `state_code: "NM,TX"`. To favor addresses near the caller's IP address, pass `bias_ip: "true"`.
 
-The SDK runs on your server. Have the browser send each keystroke to an endpoint of yours that calls `find_address`, so your key never leaves the server.
+The SDK runs on your server. Have the browser send each keystroke to an endpoint of yours that calls `find_address`, so your key never leaves the server. [Server-side typeahead](#server-side-typeahead) shows the routes.
 
-## Let users switch country
+## Switch country
 
 Set `context:` to a three-letter ISO 3166-1 code, such as `USA`, `CAN` or `JPN`. Without it, the search uses your account's default country. `key_availability` lists the countries a key can search. It needs only the API key and costs nothing.
 
@@ -36,11 +36,12 @@ key.contexts.each do |country|
   puts "#{country.emoji} #{country.description} #{country.iso_3}"
 end
 
-context = key.context.empty? ? key.contexts.first.iso_3 : key.context
+# `context` follows your server's IP address, so search the user's choice, defaulting to the US.
+context = "USA"
 hits = client.find_address(query: "1010 Cauthen Ln", context: context).result.hits
 ```
 
-Each entry in `contexts` has `iso_3` (the `context:` code), `iso_2`, `description` and `emoji`. `context` is the licensed country that best matches the IP address the request came from, or an empty string when none does. When the SDK runs on your server, that is your server's address, so take the user's choice over it.
+Each entry in `contexts` has `iso_3` (the `context:` code), `iso_2`, `description`, `emoji` and `rgeo`. `rgeo` says whether the API offers reverse geolocation, finding addresses near a point, in that country. Autocomplete does not use it, so a country picker can ignore it. `context` is the licensed country that best matches the IP address the request came from, or an empty string when none does. When the SDK runs on your server, that is your server's address, so take the user's choice over it.
 
 ## Retrieve the full address
 
@@ -61,6 +62,40 @@ The hit for `1010 Cauthen Ln` retrieves these values:
 Address verification differs: its `state` is `NM` and its `zip_code` is the full ZIP+4.
 
 `dataset` names the source. A United States address comes from `usps` and has no native record, so its `native` is `nil`. An address from another country's dataset carries that dataset's raw record in `native`; see [native records](https://docs.addresszen.com/docs/sdks/ruby/responses#native-records).
+
+## Server-side typeahead
+
+Have the browser call two routes on your server: one that suggests addresses on each pause in typing, and one that retrieves the chosen suggestion. Debounce in the browser. Create one client when the app boots and share it: it holds no connection, so every thread can use it.
+
+This Sinatra app returns `502` for an API error and `404` for an unknown address. `/suggest` is free. `/addresses/:id` costs one lookup per call, so call it only when the user picks a suggestion. A hit's `id` can contain `|`, so encode it with `encodeURIComponent` in the browser before putting it in the path.
+
+```ruby title="app.rb"
+require "json"
+require "sinatra"
+require "addresszen"
+
+CLIENT = AddressZen::Client.new(api_key: ENV.fetch("ADDRESSZEN_API_KEY"))
+
+get "/suggest" do
+  content_type :json
+  query = params["q"].to_s.strip
+  halt JSON.generate([]) if query.empty?
+
+  hits = CLIENT.find_address(query: query, context: params.fetch("country", "USA")).result.hits
+  JSON.generate(hits.map(&:to_h))
+rescue AddressZen::ApiError
+  halt 502, JSON.generate(error: "Suggestions failed")
+end
+
+get "/addresses/:id" do
+  content_type :json
+  JSON.generate(CLIENT.retrieve_address(params["id"]).result.to_h)
+rescue AddressZen::ApiError => e
+  halt e.status == 404 ? 404 : 502, JSON.generate(error: e.message)
+end
+```
+
+In Rails, put the client in an initializer and the two actions in a controller. The calls and the error mapping stay the same.
 
 ## Cost
 

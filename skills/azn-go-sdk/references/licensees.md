@@ -21,7 +21,7 @@ import (
 
 func main() {
 	client := addresszen.NewClient("ak_test",
-		addresszen.WithManagementKey(os.Getenv("AZN_MANAGEMENT_KEY")))
+		addresszen.WithManagementKey(os.Getenv("ADDRESSZEN_MANAGEMENT_KEY")))
 	res, err := client.CreateLicensee(context.Background(), "ak_test", addresszen.CreateLicenseeBody{
 		Name:      new("Example Inc"),
 		Address:   new("1010 Cauthen Ln, Alamogordo, NM"),
@@ -54,7 +54,7 @@ import (
 
 func main() {
 	client := addresszen.NewClient("ak_test",
-		addresszen.WithManagementKey(os.Getenv("AZN_MANAGEMENT_KEY")))
+		addresszen.WithManagementKey(os.Getenv("ADDRESSZEN_MANAGEMENT_KEY")))
 	params := &addresszen.ListLicenseesParams{Limit: 100}
 	for {
 		res, err := client.ListLicensees(context.Background(), "ak_test", params)
@@ -73,14 +73,14 @@ func main() {
 }
 ```
 
-## Update or delete a licensee
-Pass your key and the licensee's key:
+## Change or cancel
+Pass your key and the licensee's `sl_` key:
 
-- `UpdateLicensee()` changes the `Address`, `Postcode`, allowed URLs (`Whitelist`) or `Daily` limit. The name cannot change after creation
+- `UpdateLicensee()` changes the `Address`, `Postcode`, allowed URLs (`Whitelist`) or `Daily` limit. The name is fixed at creation: the API ignores a new one
 - `RegenerateLicenseeKey()` issues a new `sl_` key and stops the old one immediately
 - `DeleteLicensee()` cancels the licensee and stops its key. Contact us to undo it
 
-`RetrieveLicensee()` returns one licensee.
+`RetrieveLicensee()` returns one licensee by its `sl_` key.
 
 ## Licensee usage
 Set `Licensee` on `KeyUsageParams` or `KeyLogsParams`. See [API keys](https://docs.addresszen.com/docs/sdks/go/keys#usage-export).

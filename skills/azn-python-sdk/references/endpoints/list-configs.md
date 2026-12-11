@@ -18,17 +18,17 @@ from addresszen import AddressZen
 
 Call `list_configs` on the `AddressZen` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `str` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Response Type
+## Response type
 
 ```python
 from addresszen.types import ListConfigsResult

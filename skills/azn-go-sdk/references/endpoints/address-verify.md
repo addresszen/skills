@@ -38,19 +38,19 @@ func (c *Client) AddressVerify(ctx context.Context, body AddressVerifyBody, para
 | `body` | `AddressVerifyBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
 | `params` | `*AddressVerifyParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
-A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`post_town` is `PostTown`); a field left at its zero value is not sent.
+A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`zip_plus_4_code` is `ZipPlus4Code`); a field left at its zero value is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `tags` | `string` | no | A comma separated list of tags to query over. |
-| `remove_firm` | `string` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. |
+| `remove_firm` | `bool` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. |
 | `context` | `string` | no | Identify the country of the address to verify. Defaults to United States (USA) |
 
-## Request Body
+## Request body
 
-Set these as fields of `body`, named in Studly case (`post_town` is `PostTown`). An optional field is a pointer, set with `new(value)`, or a map; nil sends nothing.
+Set these as fields of `body`, named in Studly case (`zip_plus_4_code` is `ZipPlus4Code`). An optional field is a pointer, set with `new(value)`, or a map; nil sends nothing.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -62,6 +62,28 @@ Set these as fields of `body`, named in Studly case (`post_town` is `PostTown`).
 ## Response
 
 `*addresszen.VerifyResponse`. Fields the API may leave out or send as null are pointers. `RawJSON()` returns the body as received. See [responses](https://docs.addresszen.com/docs/sdks/go/responses).
+
+## Result fields
+
+`result` holds these fields, named as the API sends them.
+
+| Name | Description |
+| ---- | ----------- |
+| `query` | Submitted query. |
+| `query_city` | Submitted city. |
+| `query_state` | Submitted state. |
+| `query_zip_code` | Submitted zip_code. |
+| `match` | Nearest matching address. A CASS verified address in the United States. Elsewhere, the address in the same format Retrieve Address returns, with the raw dataset record in `native`. |
+| `count` | The number of addresses we matched to the input. We return the closest match by default. |
+| `fit` | A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. Fit and `confidence` are usually equal. Base decisions on `confidence`. |
+| `confidence` | A confidence score represented as a number between 1 and 0. 1 indicates a full match. 0 indicates no complete matching elements. |
+| `match_information` | Additional information about the match. |
+| `address_line_one` | Primary delivery address. |
+| `address_line_two` | Secondary address information. |
+| `city` | City name. |
+| `state` | State name. |
+| `zip_code` | ZIP code. |
+| `country_iso_2` | 2-letter ISO country code. |
 
 ## Errors
 

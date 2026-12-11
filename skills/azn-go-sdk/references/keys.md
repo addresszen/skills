@@ -48,7 +48,7 @@ import (
 
 func main() {
 	client := addresszen.NewClient("ak_test",
-		addresszen.WithManagementKey(os.Getenv("AZN_MANAGEMENT_KEY")))
+		addresszen.WithManagementKey(os.Getenv("ADDRESSZEN_MANAGEMENT_KEY")))
 	res, err := client.KeyDetails(context.Background(), "ak_test")
 	if err != nil {
 		log.Fatal(err)
@@ -76,7 +76,7 @@ import (
 
 func main() {
 	client := addresszen.NewClient("ak_test",
-		addresszen.WithManagementKey(os.Getenv("AZN_MANAGEMENT_KEY")))
+		addresszen.WithManagementKey(os.Getenv("ADDRESSZEN_MANAGEMENT_KEY")))
 	_, err := client.UpdateKeyDetails(context.Background(), "ak_test", addresszen.UpdateKeyDetailsBody{
 		DailyLimit:  map[string]any{"limit": 1000},
 		AllowedURLs: new([]string{"https://www.example.com"}),
@@ -108,7 +108,7 @@ import (
 func main() {
 	ctx := context.Background()
 	client := addresszen.NewClient("ak_test",
-		addresszen.WithManagementKey(os.Getenv("AZN_MANAGEMENT_KEY")))
+		addresszen.WithManagementKey(os.Getenv("ADDRESSZEN_MANAGEMENT_KEY")))
 	now := time.Now()
 	start, end := now.AddDate(0, 0, -7), now
 

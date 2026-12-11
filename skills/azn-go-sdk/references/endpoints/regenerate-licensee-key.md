@@ -22,7 +22,7 @@ func (c *Client) RegenerateLicenseeKey(ctx context.Context, key string, licensee
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `licensee` | `string` | yes | Uniquely identifies a licensee. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
@@ -50,7 +50,7 @@ import (
 
 func main() {
 	client := addresszen.NewClient("ak_test",
-		addresszen.WithManagementKey(os.Getenv("AZN_MANAGEMENT_KEY")))
+		addresszen.WithManagementKey(os.Getenv("ADDRESSZEN_MANAGEMENT_KEY")))
 	res, err := client.RegenerateLicenseeKey(context.Background(), "ak_test", "YOUR_LICENSEE_KEY")
 	if err != nil {
 		log.Fatal(err)

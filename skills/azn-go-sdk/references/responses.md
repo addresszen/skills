@@ -19,7 +19,7 @@ import (
 
 func main() {
 	client := addresszen.NewClient("ak_test",
-		addresszen.WithManagementKey(os.Getenv("AZN_MANAGEMENT_KEY")))
+		addresszen.WithManagementKey(os.Getenv("ADDRESSZEN_MANAGEMENT_KEY")))
 	res, err := client.KeyDetails(context.Background(), "ak_test")
 	if err != nil {
 		log.Fatal(err)
@@ -103,7 +103,14 @@ func main() {
 ```
 
 ## Strings or numbers
-A few fields arrive as a string from one dataset and a number from another, such as `FinanceNumber`, `CongressionalDistrictNumber` and `CountyNumber` on an `Address`, and `Latitude` and `Longitude` on a `Place`. These are `addresszen.Scalar`. `String()` returns the value as text, `Float64()` and `Int64()` parse it, and `IsNull()` reports a missing value.
+A few fields arrive as a string from one dataset and a number from another, such as `FinanceNumber`, `CongressionalDistrictNumber` and `CountyNumber` on an `Address`, and `Latitude` and `Longitude` on a `Place`. These are `addresszen.Scalar`, which has four methods:
+
+- `String() string` returns the value as text, or `""` for null.
+- `Float64() (float64, bool)` parses it as a number, whether it arrived as a number or a string. `ok` is false for null or a value that is not a number.
+- `Int64() (int64, bool)` parses it as an integer, with the same `ok`.
+- `IsNull() bool` reports a null or missing value.
+
+Neither parser returns an error, so check `ok`: `lat, ok := place.Latitude.Float64()`. [Search places](https://docs.addresszen.com/docs/sdks/go/autocomplete#search-places) shows it in a full program.
 
 ## New API values
 A new value does not break your integration. Fields with a fixed set of values, such as `Dpv` on a CASS match or `Result` on an email, are plain strings, and their doc comments list the values known when the SDK was built. A value added later arrives unchanged, so compare against the values you handle and fall through for the rest.

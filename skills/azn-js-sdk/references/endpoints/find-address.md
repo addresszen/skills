@@ -44,11 +44,11 @@ See the [API reference](https://docs.addresszen.com/docs/api/find-address) for t
 import { findAddress } from "@addresszen/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 _None._
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -75,7 +75,7 @@ _None._
 | `is_pobox` | `"true" \| "false"` | no | `true` restricts results to PO Box addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`P`). |
 | `is_business` | `"true" \| "false"` | no | `true` restricts results to business addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`F`, a firm record). |
 
-## Response Type
+## Response type
 
 ```ts
 import type { FindAddressResponse } from "@addresszen/sdk";

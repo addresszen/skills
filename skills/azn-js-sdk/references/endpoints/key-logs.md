@@ -42,13 +42,13 @@ This operation needs a Management Key. Set it as `userToken` on the client, whic
 import { keyLogs } from "@addresszen/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -56,7 +56,7 @@ import { keyLogs } from "@addresszen/sdk";
 | `end` | `number` | no | An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882` |
 | `licensee` | `string` | no | Uniquely identifies a licensee. |
 
-## Response Type
+## Response type
 
 ```ts
 import type { KeyLogsResponse } from "@addresszen/sdk";
@@ -72,7 +72,7 @@ HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` 
 import { createZenClient, keyLogs } from "@addresszen/sdk";
 
 export const example = async () => {
-  const client = createZenClient({ userToken: process.env.MANAGEMENT_KEY });
+  const client = createZenClient({ userToken: process.env.ADDRESSZEN_MANAGEMENT_KEY });
   const { data } = await keyLogs({
     client,
     path: { key: "ak_test" },

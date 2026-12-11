@@ -24,7 +24,7 @@ The same array takes any other [`findAddress()`](https://docs.addresszen.com/doc
 
 The SDK runs on your server. Have the browser send each keystroke to an endpoint of yours that calls `findAddress()`, so your key never leaves the server.
 
-## Let users switch country
+## Switch country
 
 Set `context` to a three-letter ISO 3166-1 code, such as `USA`, `CAN` or `JPN`. Without it, the search uses your account's default country. `keyAvailability()` lists the countries a key can search. It needs only the API key and costs nothing.
 
@@ -38,11 +38,12 @@ foreach ($key->contexts as $country) {
     echo $country->emoji, ' ', $country->description, ' ', $country->iso3, PHP_EOL;
 }
 
-$context = $key->context !== '' ? $key->context : $key->contexts[0]->iso3;
+// `context` follows your server's IP address, so search the user's choice, defaulting to the US.
+$context = 'USA';
 $hits = $client->findAddress(['query' => '1010 Cauthen Ln', 'context' => $context])->result->hits;
 ```
 
-Each entry in `contexts` has `iso3` (the `context` code), `iso2`, `description` and `emoji`. `context` is the licensed country that best matches the IP address the request came from, or an empty string when none does. When the SDK runs on your server, that is your server's address, so take the user's choice over it.
+Each entry in `contexts` has `iso3` (the `context` code), `iso2`, `description`, `emoji` and `rgeo`. `rgeo` says whether the API offers reverse geolocation, finding addresses near a point, in that country. Autocomplete does not use it, so a country picker can ignore it. `context` is the licensed country that best matches the IP address the request came from, or an empty string when none does. When the SDK runs on your server, that is your server's address, so take the user's choice over it.
 
 ## Retrieve the full address
 

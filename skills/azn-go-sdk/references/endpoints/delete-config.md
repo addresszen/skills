@@ -24,7 +24,7 @@ func (c *Client) DeleteConfig(ctx context.Context, key string, config string) (*
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `config` | `string` | yes | User-provided configuration object name. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
@@ -52,7 +52,7 @@ import (
 
 func main() {
 	client := addresszen.NewClient("ak_test",
-		addresszen.WithManagementKey(os.Getenv("AZN_MANAGEMENT_KEY")))
+		addresszen.WithManagementKey(os.Getenv("ADDRESSZEN_MANAGEMENT_KEY")))
 	res, err := client.DeleteConfig(context.Background(), "ak_test", "woocommerce")
 	if err != nil {
 		log.Fatal(err)

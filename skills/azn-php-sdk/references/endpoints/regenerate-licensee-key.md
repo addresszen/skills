@@ -21,7 +21,7 @@ public function regenerateLicenseeKey(string $key, string $licensee): LicenseeRe
 | `$key` | `string` | yes | The API Key. Begins `ak_`. |
 | `$licensee` | `string` | yes | Uniquely identifies a licensee. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 

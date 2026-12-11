@@ -18,7 +18,7 @@ Readers use the API's field names verbatim: `line_1`, `last_line`, `zip_code`. A
 
 A field the API leaves out reads as `nil` and a list as `[]`, so a filtered request or an optional field never raises. A value of an unexpected shape comes back as decoded rather than raising: a string where a record is expected stays a string. A field the API adds after your SDK version has no reader yet, but `[]` and `to_h` return it, so you can read it before you upgrade.
 
-## Get the raw hash
+## Raw hash
 
 Call `to_h` on any response or nested object. It returns the decoded body with the API's field names, unknown fields included, so it round-trips through `JSON.generate`. The hash is frozen; `dup` it to change it.
 

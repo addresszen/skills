@@ -39,18 +39,18 @@ foreach ($page->licensees as $licensee) {
 }
 ```
 
-## Update or delete
+## Change or cancel
 
-Pass your key and the licensee's key:
+Pass your key and the licensee's `sl_` key:
 
-- `updateLicensee()` changes the `address`, `postcode`, allowed URLs (`whitelist`) or `daily` limit. The name cannot change after creation
+- `updateLicensee()` changes the `address`, `postcode`, allowed URLs (`whitelist`) or `daily` limit. The name is fixed at creation: the API ignores a new one
 - `regenerateLicenseeKey()` issues a new `sl_` key and stops the old one immediately
 - `deleteLicensee()` cancels the licensee and stops its key. Contact us to undo it
 
-`retrieveLicensee()` returns one licensee.
+`retrieveLicensee()` returns one licensee by its `sl_` key.
 
-## Report one licensee's usage
+## Licensee usage
 
-Pass `licensee` to [`keyUsage()`](https://docs.addresszen.com/docs/sdks/php/keys#export-usage) or `keyLogs()`.
+Pass `licensee` to [`keyUsage()`](https://docs.addresszen.com/docs/sdks/php/keys#usage-export) or `keyLogs()`.
 
 See [`createLicensee()`](https://docs.addresszen.com/docs/sdks/php/endpoints/create-licensee) and [`listLicensees()`](https://docs.addresszen.com/docs/sdks/php/endpoints/list-licensees) for the body and parameters.

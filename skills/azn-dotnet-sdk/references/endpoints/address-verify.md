@@ -34,11 +34,11 @@ Task<VerifyResponse> AddressVerifyAsync(AddressVerifyBody body, AddressVerifyPar
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
-| `body` | `AddressVerifyBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
-| `query` | `AddressVerifyParams` | no | Query parameters. Fields under [Query Parameters](#query-parameters). |
+| `body` | `AddressVerifyBody` | yes | The JSON request body. Fields under [Request body](#request-body). |
+| `query` | `AddressVerifyParams` | no | Query parameters. Fields under [Query parameters](#query-parameters). |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 Set these on the `query` argument. Each property is the name in PascalCase, such as `PostTown` for `post_town`; required fields are constructor arguments.
 
@@ -48,7 +48,7 @@ Set these on the `query` argument. Each property is the name in PascalCase, such
 | `remove_firm` | `string` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. |
 | `context` | `string` | no | Identify the country of the address to verify. Defaults to United States (USA) |
 
-## Request Body
+## Request body
 
 Set these on the `body` argument. Each property is the name in PascalCase, such as `PostTown` for `post_town`; required fields are constructor arguments. A property left `null` is not sent.
 
@@ -62,6 +62,28 @@ Set these on the `body` argument. Each property is the name in PascalCase, such 
 ## Response
 
 `VerifyResponse`. Fields are properties in PascalCase, such as `response.Result`; fields this SDK version does not know are kept in `AdditionalProperties`. See [responses](https://docs.addresszen.com/docs/sdks/dotnet/responses).
+
+## Result fields
+
+`result` holds these fields, named as the API sends them.
+
+| Name | Description |
+| ---- | ----------- |
+| `query` | Submitted query. |
+| `query_city` | Submitted city. |
+| `query_state` | Submitted state. |
+| `query_zip_code` | Submitted zip_code. |
+| `match` | Nearest matching address. A CASS verified address in the United States. Elsewhere, the address in the same format Retrieve Address returns, with the raw dataset record in `native`. |
+| `count` | The number of addresses we matched to the input. We return the closest match by default. |
+| `fit` | A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. Fit and `confidence` are usually equal. Base decisions on `confidence`. |
+| `confidence` | A confidence score represented as a number between 1 and 0. 1 indicates a full match. 0 indicates no complete matching elements. |
+| `match_information` | Additional information about the match. |
+| `address_line_one` | Primary delivery address. |
+| `address_line_two` | Secondary address information. |
+| `city` | City name. |
+| `state` | State name. |
+| `zip_code` | ZIP code. |
+| `country_iso_2` | 2-letter ISO country code. |
 
 ## Errors
 

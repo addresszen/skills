@@ -22,7 +22,7 @@ Task<LicenseeResponse> RegenerateLicenseeKeyAsync(string key, string licensee, C
 | `licensee` | `string` | yes | Uniquely identifies a licensee. |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 

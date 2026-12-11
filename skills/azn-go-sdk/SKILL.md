@@ -69,7 +69,7 @@ Arguments come in a fixed order: `context.Context`, then path parameters and req
 - **Body fields are pointers.** Set optional ones with Go's built-in `new`: `ZipCode: new("88310")`. Free-form objects are `map[string]any`.
 - **Response pointers mean absent or null.** A field the API may leave out or send as null is `*T`. Check for nil before dereferencing.
 - **Unions need an accessor.** A field with several shapes is a struct with `As<Variant>()` methods that return a pointer or nil, plus `Variant()` and `Raw()`. Write `if m := res.Result.AsUsaVerifyMatch(); m != nil { ... }`, never a type assertion on the struct.
-- **`Scalar` fields** (`Longitude`, `Latitude`, `CountyNumber` on some types) are a string from one dataset and a number from another. Read them with `String()`, `Float64()` or `Int64()`.
+- **`Scalar` fields** (`Longitude`, `Latitude`, `CountyNumber` on some types) are a string from one dataset and a number from another. Read them with `String()`, or with `Float64()` or `Int64()`, which return the value and an `ok` that is false for null or a non-number.
 - **Decoding never fails on shape.** Unknown fields, unknown enum values and unknown datasets decode without error; `RawJSON()` on a response returns the body as received. Enum-like fields are plain strings, so always handle an unrecognised value.
 - **Names** are Studly case with Go initialisms: `ID`, `CountryISO`, `AllowedURLs`, `APIKeyDetails`, `ZipCode`. Country codes stay Studly: `UsaVerifyMatch`. A JSON name that starts without a Latin letter gets an `X` prefix.
 - **Timestamps** such as `KeyUsageParams.Start` are `time.Time`; the SDK sends epoch milliseconds.

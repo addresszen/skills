@@ -20,19 +20,19 @@ from addresszen import AddressZen
 
 Call `resolve_place` on the `AddressZen` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `place` | `str` | yes | ID of place suggestion |
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `tags` | `str` | no | A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`. |
 
-## Response Type
+## Response type
 
 ```python
 from addresszen.types import ResolvePlaceResult

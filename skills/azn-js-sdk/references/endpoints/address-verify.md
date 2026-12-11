@@ -30,11 +30,11 @@ See the [API reference](https://docs.addresszen.com/docs/api/address-verify) for
 import { addressVerify } from "@addresszen/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 _None._
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -43,46 +43,68 @@ _None._
 | `remove_firm` | `"true"` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. Set to `true` to enable. Firm fields and the `native` record are unchanged. If removing the firm would leave no address lines, it is kept and the lines are returned unchanged. Building names are not removed. |
 | `context` | `string` | no | Identify the country of the address to verify. Defaults to United States (USA) |
 
-## Request Body
+## Request body
 
 ```ts
 {
-    /**
-     * Address input to verify.
-     *
-     * For a freeform query, enter the full address, e.g. `1010 Cauthen Ln, Alamogordo, NM 88310`.
-     *
-     * Otherwise, query can be accompanied with the following address components:
-     * - `zip_code`
-     * - `city` and `state`
-     *
-     * If you supply `zip_code`, or `city` and `state`, omit that information from `query` and use it for the first address line only, e.g. `1010 Cauthen Ln`.
-     *
-     */
-    query: string;
-    /**
-     * Specify the ZIP code of an address. The following formats are accepted: `88310-5631`, `883105631`, `88310`.
-     *
-     */
-    zip_code?: string;
-    /**
-     * City of an address.
-     *
-     */
-    city?: string;
-    /**
-     * State of an address. For the US, use the 2-letter state abbreviation.
-     *
-     */
-    state?: string;
-  }
+  /**
+   * Address input to verify.
+   *
+   * For a freeform query, enter the full address, e.g. `1010 Cauthen Ln, Alamogordo, NM 88310`.
+   *
+   * Otherwise, query can be accompanied with the following address components:
+   * - `zip_code`
+   * - `city` and `state`
+   *
+   * If you supply `zip_code`, or `city` and `state`, omit that information from `query` and use it for the first address line only, e.g. `1010 Cauthen Ln`.
+   *
+   */
+  query: string;
+  /**
+   * Specify the ZIP code of an address. The following formats are accepted: `88310-5631`, `883105631`, `88310`.
+   *
+   */
+  zip_code?: string | undefined;
+  /**
+   * City of an address.
+   *
+   */
+  city?: string | undefined;
+  /**
+   * State of an address. For the US, use the 2-letter state abbreviation.
+   *
+   */
+  state?: string | undefined;
+}
 ```
 
-## Response Type
+## Response type
 
 ```ts
 import type { AddressVerifyResponse } from "@addresszen/sdk";
 ```
+
+## Result fields
+
+`result` holds these fields, named as the API sends them.
+
+| Name | Description |
+| ---- | ----------- |
+| `query` | Submitted query. |
+| `query_city` | Submitted city. |
+| `query_state` | Submitted state. |
+| `query_zip_code` | Submitted zip_code. |
+| `match` | Nearest matching address. A CASS verified address in the United States. Elsewhere, the address in the same format Retrieve Address returns, with the raw dataset record in `native`. |
+| `count` | The number of addresses we matched to the input. We return the closest match by default. |
+| `fit` | A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. Fit and `confidence` are usually equal. Base decisions on `confidence`. |
+| `confidence` | A confidence score represented as a number between 1 and 0. 1 indicates a full match. 0 indicates no complete matching elements. |
+| `match_information` | Additional information about the match. |
+| `address_line_one` | Primary delivery address. |
+| `address_line_two` | Secondary address information. |
+| `city` | City name. |
+| `state` | State name. |
+| `zip_code` | ZIP code. |
+| `country_iso_2` | 2-letter ISO country code. |
 
 ## Errors
 

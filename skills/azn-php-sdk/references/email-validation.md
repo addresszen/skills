@@ -18,7 +18,7 @@ if ($email instanceof Email) {
 
 Your key needs email validation enabled.
 
-## Read the result
+## Result
 
 `result` is one of three values:
 

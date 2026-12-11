@@ -10,7 +10,7 @@ Call `CreateLicenseeAsync()` with the client's legal name and address. The resul
 ```csharp title="Create.cs"
 using AddressZen;
 
-using var client = new AddressZenClient("ak_test", Environment.GetEnvironmentVariable("AZN_MANAGEMENT_KEY"));
+using var client = new AddressZenClient("ak_test", Environment.GetEnvironmentVariable("ADDRESSZEN_MANAGEMENT_KEY"));
 
 var licensee = (await client.CreateLicenseeAsync("ak_test", new CreateLicenseeBody
 {
@@ -31,7 +31,7 @@ Console.WriteLine(licensee.Key);
 ```csharp title="List.cs"
 using AddressZen;
 
-using var client = new AddressZenClient("ak_test", Environment.GetEnvironmentVariable("AZN_MANAGEMENT_KEY"));
+using var client = new AddressZenClient("ak_test", Environment.GetEnvironmentVariable("ADDRESSZEN_MANAGEMENT_KEY"));
 
 var query = new ListLicenseesParams { Limit = 100 };
 LicenseesResult page;
@@ -48,9 +48,9 @@ do
 ```
 
 ## Change or cancel
-Pass your API key and the licensee's `sl_` key:
+Pass your key and the licensee's `sl_` key:
 
-- `UpdateLicenseeAsync()` changes the `Address`, `Postcode`, allowed URLs (`Whitelist`) or `Daily` limit. A licensee's name cannot be changed
+- `UpdateLicenseeAsync()` changes the `Address`, `Postcode`, allowed URLs (`Whitelist`) or `Daily` limit. The name is fixed at creation: the API ignores a new one
 - `RegenerateLicenseeKeyAsync()` issues a new `sl_` key. The old one stops working at once
 - `DeleteLicenseeAsync()` cancels the licensee. Its key stops working. Contact us to reverse it
 

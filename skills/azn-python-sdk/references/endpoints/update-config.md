@@ -18,24 +18,24 @@ from addresszen import AddressZen
 
 Call `update_config` on the `AddressZen` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `str` | yes | The API Key. Begins `ak_`. |
 | `config` | `str` | yes | User-provided configuration object name. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `payload` | `str` | no | A serialized payload of up to `65536` characters |
 
-## Response Type
+## Response type
 
 ```python
 from addresszen.types import UpdateConfigResult

@@ -39,10 +39,9 @@ The message and body can echo the address you sent, so treat them as personal da
 | --- | --- |
 | `TransporterException` | The PSR-18 client could not complete the request: DNS, connection, TLS or timeout failure. The client's own exception is `getPrevious()` |
 | `UnserializableResponse` | A success response whose body is not a JSON object |
+| `MissingApiKey` | `AddressZen::client('')` or a factory with no API key. It also extends `InvalidArgumentException` |
 | `MissingManagementKey` | A key, licensee or configuration operation on a client with no Management Key. Thrown before any request is sent |
 | `MissingHttpClient` | Creating a client found no PSR-18 client or PSR-17 factory. Install one, such as `guzzlehttp/guzzle`, or pass it with `withHttpClient()`. The discovery exception is `getPrevious()` |
-
-`AddressZen::client('')` and a factory with no API key throw `InvalidArgumentException`.
 
 ## Catch every SDK error
 

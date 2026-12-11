@@ -32,11 +32,11 @@ from addresszen import AddressZen
 
 Call `address_verify` on the `AddressZen` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 _None._
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -44,7 +44,7 @@ _None._
 | `remove_firm` | `bool \| Literal['true'] \| str` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. Set to `true` to enable. Firm fields and the `native` record are unchanged. If removing the firm would leave no address lines, it is kept and the lines are returned unchanged. Building names are not removed. |
 | `context` | `str` | no | Identify the country of the address to verify. Defaults to United States (USA) |
 
-## Request Body
+## Request body
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -53,13 +53,35 @@ _None._
 | `city` | `str` | no | City of an address. |
 | `state` | `str` | no | State of an address. For the US, use the 2-letter state abbreviation. |
 
-## Response Type
+## Response type
 
 ```python
 from addresszen.types import AddressVerifyResult
 ```
 
 `AddressVerifyResult` is an alias of `UsaVerifyMatch | UsaVerifyNoMatch`, from the same module.
+
+## Result fields
+
+`result` holds these fields, named as the API sends them.
+
+| Name | Description |
+| ---- | ----------- |
+| `query` | Submitted query. |
+| `query_city` | Submitted city. |
+| `query_state` | Submitted state. |
+| `query_zip_code` | Submitted zip_code. |
+| `match` | Nearest matching address. A CASS verified address in the United States. Elsewhere, the address in the same format Retrieve Address returns, with the raw dataset record in `native`. |
+| `count` | The number of addresses we matched to the input. We return the closest match by default. |
+| `fit` | A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. Fit and `confidence` are usually equal. Base decisions on `confidence`. |
+| `confidence` | A confidence score represented as a number between 1 and 0. 1 indicates a full match. 0 indicates no complete matching elements. |
+| `match_information` | Additional information about the match. |
+| `address_line_one` | Primary delivery address. |
+| `address_line_two` | Secondary address information. |
+| `city` | City name. |
+| `state` | State name. |
+| `zip_code` | ZIP code. |
+| `country_iso_2` | 2-letter ISO country code. |
 
 ## Errors
 

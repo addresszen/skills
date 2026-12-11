@@ -54,7 +54,7 @@ Pass the API key to `AddressZen::client()`. Key management (except `keyAvailabil
 
 ## Laravel
 
-`addresszen/laravel` reads `ADDRESSZEN_API_KEY` and `ADDRESSZEN_MANAGEMENT_KEY` from `.env`, binds the client in the container, so a controller type-hints `AddressZen\Client`, and adds an `AddressZen\Laravel\Facades\AddressZen` facade with every client method as a static call, such as `AddressZen::addressVerify(['query' => '1010 Cauthen Ln, Alamogordo, NM 88310'])`. Package discovery registers both; `php artisan vendor:publish --tag=addresszen-config` exposes the other options. Laravel 12 and 13. See the [Laravel page](https://docs.addresszen.com/docs/sdks/php/laravel).
+`addresszen/laravel` reads `ADDRESSZEN_API_KEY` and `ADDRESSZEN_MANAGEMENT_KEY` from `.env`, binds the client in the container, so a controller type-hints `AddressZen\Client`, and adds an `AddressZen\Laravel\Facades\AddressZen` facade with every client method as a static call, such as `AddressZen::addressVerify(['query' => '1010 Cauthen Ln, Alamogordo, NM 88310'])`. Package discovery registers both; `php artisan vendor:publish --tag=addresszen-config` exposes the other options. Laravel 12 and 13. In tests, bind a mock PSR-18 client to `Psr\Http\Client\ClientInterface` before the first request; it covers the facade too. The SDK class shares the facade's short name, so build a client to `swap()` in with the fully qualified `\AddressZen\AddressZen::factory()`. See the [Laravel page](https://docs.addresszen.com/docs/sdks/php/laravel).
 
 ## References
 

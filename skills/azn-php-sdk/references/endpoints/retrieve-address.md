@@ -23,9 +23,9 @@ public function retrieveAddress(string $address, array $params = []): UsaResolve
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `$address` | `string` | yes | ID of address suggestion provided by the API to fully retrieve. |
-| `$params` | `array` | no | Query parameters. Keys under [Query Parameters](#query-parameters). |
+| `$params` | `array` | no | Query parameters. Keys under [Query parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
 Pass these as keys of `$params`.
 

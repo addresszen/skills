@@ -24,9 +24,9 @@ func (c *Client) ListLicensees(ctx context.Context, key string, params *ListLice
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `params` | `*ListLicenseesParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
-A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`post_town` is `PostTown`); a field left at its zero value is not sent.
+A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`zip_plus_4_code` is `ZipPlus4Code`); a field left at its zero value is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -58,7 +58,7 @@ import (
 
 func main() {
 	client := addresszen.NewClient("ak_test",
-		addresszen.WithManagementKey(os.Getenv("AZN_MANAGEMENT_KEY")))
+		addresszen.WithManagementKey(os.Getenv("ADDRESSZEN_MANAGEMENT_KEY")))
 	res, err := client.ListLicensees(context.Background(), "ak_test", &addresszen.ListLicenseesParams{Limit: 10})
 	if err != nil {
 		log.Fatal(err)

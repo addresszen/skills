@@ -68,6 +68,8 @@ def find_address(
 
 ## Arguments
 
+Path parameters are positional. Names ending in `:` are keyword arguments, sent as query parameters or, for a request body, as JSON body fields. A keyword left out or `nil` is not sent.
+
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `query:` | `String` | no | The partial address string entered by the user to autocomplete. |
@@ -91,34 +93,6 @@ def find_address(
 | `bias_state_code:` | `String` | no | Boost addresses with a matching state or region code, e.g. `CA`. |
 | `is_pobox:` | `Boolean, String` | no | `true` restricts results to PO Box addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`P`). |
 | `is_business:` | `Boolean, String` | no | `true` restricts results to business addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`F`, a firm record). |
-
-## Query Parameters
-
-Pass these as keyword arguments. A keyword left out or `nil` is not sent.
-
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `query` | `String` | no | The partial address string entered by the user to autocomplete. |
-| `dataset` | `Array<String>` | no | Comma-separated list of datasets to search within. |
-| `context` | `String` | no | Limits search results, typically within a country. |
-| `limit` | `Integer` | no | Specifies the maximum number of records to retrieve. |
-| `bias_lonlat` | `String` | no | Bias search to a geospatial circle determined by an origin and radius in meters. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in meters]. Only one geospatial bias may be provided. |
-| `bias_ip` | `Boolean, String` | no | Biases search based on approximate geolocation of IP address. |
-| `box` | `String, Array<String>` | no | Restrict search to a geospatial box determined by the "top-left" and "bottom-right" geolocations. |
-| `postal_code` | `String` | no | Restrict results to addresses with a matching full postal code. Case, spaces and hyphens are ignored. For US addresses the full postal code is the nine digit ZIP+4 (`941021234`); filter on `postal_code_3` for a five digit ZIP. |
-| `postal_code_2` | `String` | no | Restrict results to addresses whose postal code starts with the given segment. For US addresses this is the three digit ZIP prefix (sectional center), e.g. `941` for San Francisco. |
-| `postal_code_3` | `String` | no | Restrict results to addresses with a matching short postal code. For US addresses this is the five digit ZIP code. |
-| `city` | `String` | no | Restrict results to addresses in the named city, town or locality. Case, spaces and accents are ignored, so `San Francisco` and `sanfrancisco` match the same addresses. |
-| `state` | `String` | no | Restrict results to addresses in the named state, province or region, e.g. `California`. Case and spaces are ignored. |
-| `state_code` | `String` | no | Restrict results to addresses with a matching state or region code, e.g. the two letter USPS state abbreviation `CA`. Case is ignored. |
-| `bias_postal_code` | `String` | no | Boost addresses with a matching full postal code (nine digit ZIP+4 for US addresses). Unmatched addresses still appear, ranked lower. |
-| `bias_postal_code_2` | `String` | no | Boost addresses whose postal code starts with the given segment (three digit ZIP prefix for US addresses). |
-| `bias_postal_code_3` | `String` | no | Boost addresses with a matching short postal code (five digit ZIP for US addresses). |
-| `bias_city` | `String` | no | Boost addresses in the named city, town or locality. Case, spaces and accents are ignored. |
-| `bias_state` | `String` | no | Boost addresses in the named state, province or region. |
-| `bias_state_code` | `String` | no | Boost addresses with a matching state or region code, e.g. `CA`. |
-| `is_pobox` | `Boolean, String` | no | `true` restricts results to PO Box addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`P`). |
-| `is_business` | `Boolean, String` | no | `true` restricts results to business addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`F`, a firm record). |
 
 ## Response
 

@@ -20,6 +20,8 @@ def retrieve_address(address, licensee: nil, filter: nil, tags: nil, remove_firm
 
 ## Arguments
 
+Path parameters are positional. Names ending in `:` are keyword arguments, sent as query parameters or, for a request body, as JSON body fields. A keyword left out or `nil` is not sent.
+
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `address` | `String` | yes | ID of address suggestion provided by the API to fully retrieve. |
@@ -27,17 +29,6 @@ def retrieve_address(address, licensee: nil, filter: nil, tags: nil, remove_firm
 | `filter:` | `String, Array<String>` | no | Comma separated whitelist of address elements to return. |
 | `tags:` | `String, Array<String>` | no | A comma separated list of tags to query over. |
 | `remove_firm:` | `Boolean, String` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. |
-
-## Query Parameters
-
-Pass these as keyword arguments. A keyword left out or `nil` is not sent.
-
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `licensee` | `String` | no | Uniquely identifies a licensee. |
-| `filter` | `String, Array<String>` | no | Comma separated whitelist of address elements to return. |
-| `tags` | `String, Array<String>` | no | A comma separated list of tags to query over. |
-| `remove_firm` | `Boolean, String` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. |
 
 ## Response
 

@@ -41,18 +41,18 @@ loop do
 end
 ```
 
-## Update or delete a licensee
+## Change or cancel
 
-Pass your key and the licensee's key:
+Pass your key and the licensee's `sl_` key:
 
-- `update_licensee` changes the `address:`, `postcode:`, allowed URLs (`whitelist:`) or `daily:` limit. The name cannot change after creation
+- `update_licensee` changes the `address:`, `postcode:`, allowed URLs (`whitelist:`) or `daily:` limit. The name is fixed at creation: the API ignores a new one
 - `regenerate_licensee_key` issues a new `sl_` key and stops the old one immediately
 - `delete_licensee` cancels the licensee and stops its key. Contact us to undo it
 
-`retrieve_licensee` returns one licensee.
+`retrieve_licensee` returns one licensee by its `sl_` key.
 
-## Report one licensee's usage
+## Licensee usage
 
-Pass `licensee:` to [`key_usage`](https://docs.addresszen.com/docs/sdks/ruby/keys#export-usage) or `key_logs`. To make requests on a licensee's behalf, create a client with its `sl_` key as `api_key:`.
+Pass `licensee:` to [`key_usage`](https://docs.addresszen.com/docs/sdks/ruby/keys#usage-export) or `key_logs`. To make requests on a licensee's behalf, create a client with its `sl_` key as `api_key:`.
 
 See [`create_licensee`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/create-licensee) and [`list_licensees`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/list-licensees) for every keyword.

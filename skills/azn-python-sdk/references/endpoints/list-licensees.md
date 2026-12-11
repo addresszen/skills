@@ -18,13 +18,13 @@ from addresszen import AddressZen
 
 Call `list_licensees` on the `AddressZen` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `str` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -32,7 +32,7 @@ Call `list_licensees` on the `AddressZen` client. Path parameters are positional
 | `limit` | `int` | no | Specifies the maximum number of records to retrieve. By default the limit is 10. Requesting a larger result set adds latency. A value above 100 is reduced to 100 without an error. |
 | `query` | `str` | no | Filter results by licensee name. `q` is accepted as an alias. |
 
-## Response Type
+## Response type
 
 ```python
 from addresszen.types import ListLicenseesResult

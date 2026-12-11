@@ -27,7 +27,7 @@ foreach (var country in key.Contexts)
 ```csharp title="Details.cs"
 using AddressZen;
 
-using var client = new AddressZenClient("ak_test", Environment.GetEnvironmentVariable("AZN_MANAGEMENT_KEY"));
+using var client = new AddressZenClient("ak_test", Environment.GetEnvironmentVariable("ADDRESSZEN_MANAGEMENT_KEY"));
 
 var details = (await client.KeyDetailsAsync("ak_test")).Result;
 
@@ -40,7 +40,7 @@ Call `UpdateKeyDetailsAsync()` with only the settings to change. A property you 
 ```csharp title="Update.cs"
 using AddressZen;
 
-using var client = new AddressZenClient("ak_test", Environment.GetEnvironmentVariable("AZN_MANAGEMENT_KEY"));
+using var client = new AddressZenClient("ak_test", Environment.GetEnvironmentVariable("ADDRESSZEN_MANAGEMENT_KEY"));
 
 await client.UpdateKeyDetailsAsync("ak_test", new UpdateKeyDetailsBody
 {
@@ -57,7 +57,7 @@ A setting the API clears with `null`, such as a daily limit or a balance thresho
 ```csharp title="Usage.cs"
 using AddressZen;
 
-using var client = new AddressZenClient("ak_test", Environment.GetEnvironmentVariable("AZN_MANAGEMENT_KEY"));
+using var client = new AddressZenClient("ak_test", Environment.GetEnvironmentVariable("ADDRESSZEN_MANAGEMENT_KEY"));
 var start = DateTimeOffset.UtcNow.AddDays(-7).ToUnixTimeMilliseconds();
 var end = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 

@@ -2,7 +2,7 @@
 
 The key methods show whether a key can take requests and which countries it covers. They also read limits, change settings and export usage. All of them except `key_availability` need a [Management Key](https://docs.addresszen.com/docs/sdks/ruby/setup#management-key), passed to `AddressZen::Client.new` as `management_key:`.
 
-## Check a key
+## Key status
 
 Call `key_availability`. It needs only the API key and costs nothing, so it also works as a health check.
 
@@ -18,7 +18,7 @@ key.contexts.each { |country| puts "#{country.emoji} #{country.description} #{co
 
 `available` is `false` when the key has no lookups left, has hit a daily limit or is called from a URL it does not allow. `contexts` lists the licensed countries; pass an `iso_3` code as `context:` to [`find_address`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/find-address). `context` is the licensed country that best matches the caller's IP address, or an empty string.
 
-## Lookups remaining
+## Remaining lookups
 
 `key_details` returns `lookups_remaining`, the daily, monthly and per-IP limits, allowed URLs, notification settings and datasets.
 
@@ -31,7 +31,7 @@ details = client.key_details("ak_test").result
 puts "#{details.lookups_remaining} lookups left, daily limit #{details.daily_limit&.limit || 'none'}"
 ```
 
-## Change a limit
+## Limits
 
 Call `update_key_details` with only the settings to change. Everything else stays as it is.
 
@@ -45,7 +45,7 @@ client.update_key_details(
 
 Nested settings use the API's own field names. A keyword left out, or passed as `nil`, is not sent. Inside a nested setting `nil` becomes JSON `null`, so `daily_limit: { "limit" => nil }` removes the daily limit, `allowed_urls: []` removes the URL restriction and `notifications: { "enabled" => false }` turns off notification emails. See [`update_key_details`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/update-key-details) for every field.
 
-## Export usage
+## Usage export
 
 `key_usage` returns totals and a daily breakdown. `key_logs` returns each billable lookup as a CSV string. Both take `start:` and `end:` as UNIX timestamps in milliseconds.
 

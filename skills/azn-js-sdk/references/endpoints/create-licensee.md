@@ -16,23 +16,23 @@ This operation needs a Management Key. Set it as `userToken` on the client, whic
 import { createLicensee } from "@addresszen/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 ```ts
 import type { LicenseeEditable } from "@addresszen/sdk";
 ```
 
-## Response Type
+## Response type
 
 ```ts
 import type { CreateLicenseeResponse } from "@addresszen/sdk";
@@ -54,7 +54,7 @@ HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` 
 import { createZenClient, createLicensee } from "@addresszen/sdk";
 
 export const example = async () => {
-  const client = createZenClient({ userToken: process.env.MANAGEMENT_KEY });
+  const client = createZenClient({ userToken: process.env.ADDRESSZEN_MANAGEMENT_KEY });
   const { data } = await createLicensee({
     client,
     path: { key: "ak_test" },

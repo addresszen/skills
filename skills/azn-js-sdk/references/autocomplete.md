@@ -51,8 +51,8 @@ const { data } = await keyAvailability({ client, path: { key: apiKey } });
 const { contexts, context } = data.result;
 for (const country of contexts) console.log(country.emoji, country.description, country.iso_3);
 
-// Start with the country that matches the user's IP address, if any.
-let country = context || contexts[0]?.iso_3;
+// On a server, pass the country explicitly. In the browser, `context || "USA"` starts with the user's country.
+let country = "USA";
 await autocomplete.find({ query: "123 Main St", context: country });
 
 // When the user picks another country, search again with its code.
@@ -60,7 +60,7 @@ country = "CAN";
 await autocomplete.find({ query: "100 Queen St W, Toronto", context: country });
 ```
 
-Each entry in `contexts` has `iso_3` (the `context` code), `iso_2`, `description` and `emoji`. `context` is the licensed country that best matches the caller's IP address, or an empty string when none does.
+Each entry in `contexts` has `iso_3` (the `context` code), `iso_2`, `description`, `emoji` and `rgeo`. `rgeo` says whether the API offers reverse geolocation, finding addresses near a point, in that country. Autocomplete does not use it, so a country picker can ignore it. `context` is the licensed country that best matches the caller's IP address, or an empty string when none does. In the browser the caller is the user. On a server it is the server, so a server hosted in Canada gets `CAN` whoever the user is. Pass the country explicitly in server code.
 
 ## Retrieve an address
 
@@ -104,6 +104,54 @@ const region = (address: Address): string => {
 ```
 
 [Supported countries](https://docs.addresszen.com/docs/data/supported-countries) lists every country and its `context` code.
+
+## Server-side typeahead
+
+To keep your key off the page, have the browser call two routes on your server: one that suggests addresses on each pause in typing, and one that retrieves the chosen suggestion. Debounce in the browser.
+
+Call `findAddress` and `retrieveAddress` directly on the server. Do not share one `createAutocomplete` helper across requests: a newer `find` supersedes the pending one, so one user's keystroke would cancel another user's search. Create the client at module scope, so each server process makes it once and every request shares it.
+
+These Next.js route handlers return `502` for an API error and `404` for an unknown address. The suggest route is free. The retrieve route costs one lookup per call, so call it only when the user picks a suggestion. A hit's `id` can contain `|`, so encode it with `encodeURIComponent` before putting it in the path.
+
+```ts title="app/api/suggest/route.ts"
+import { ApiError, createZenClient, findAddress } from "@addresszen/sdk";
+
+const client = createZenClient({ apiKey: process.env.ADDRESSZEN_API_KEY });
+
+export async function GET(request: Request) {
+  const params = new URL(request.url).searchParams;
+  const query = params.get("q")?.trim();
+  if (!query) return Response.json([]);
+  try {
+    const { data } = await findAddress({
+      client,
+      query: { query, context: params.get("country") ?? "USA" },
+      signal: request.signal,
+    });
+    return Response.json(data.result.hits);
+  } catch (error) {
+    if (!(error instanceof ApiError)) throw error;
+    return Response.json({ error: "Suggestions failed" }, { status: 502 });
+  }
+}
+```
+
+```ts title="app/api/addresses/[id]/route.ts"
+import { ApiError, createZenClient, retrieveAddress } from "@addresszen/sdk";
+
+const client = createZenClient({ apiKey: process.env.ADDRESSZEN_API_KEY });
+
+export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  try {
+    const { data } = await retrieveAddress({ client, path: { address: id } });
+    return Response.json(data.result);
+  } catch (error) {
+    if (!(error instanceof ApiError)) throw error;
+    return Response.json({ error: error.message }, { status: error.status === 404 ? 404 : 502 });
+  }
+}
+```
 
 ## Options
 

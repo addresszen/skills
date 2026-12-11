@@ -6,6 +6,10 @@ Install `@addresszen/sdk` and create a client with your API key. The SDK runs in
 npm install @addresszen/sdk
 ```
 
+With Yarn, run `yarn add @addresszen/sdk`. Under Yarn's default Plug'n'Play install, `tsc` cannot find the SDK's types and fails with TS2307. Run `yarn config set nodeLinker node-modules`, then `yarn install`.
+
+The examples are ES modules and some use top-level `await`. Set `"type": "module"` in your `package.json`, or name the files `.mts`.
+
 ```ts title="client.ts"
 import { createZenClient } from "@addresszen/sdk";
 
@@ -51,7 +55,7 @@ Set `userToken` to a Management Key only to call the account operations that nee
 A client used only for key operations needs no `apiKey`:
 
 ```ts title="management.ts"
-const client = createZenClient({ userToken: process.env.MANAGEMENT_KEY });
+const client = createZenClient({ userToken: process.env.ADDRESSZEN_MANAGEMENT_KEY });
 ```
 
 ## Web apps

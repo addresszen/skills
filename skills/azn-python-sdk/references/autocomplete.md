@@ -34,15 +34,15 @@ with AddressZen("ak_test") as client:
     for country in key.contexts:
         print(country.emoji, country.description, country.iso_3)
 
-    # Start with the country that matches the request's IP address, if any.
-    context = key.context or key.contexts[0].iso_3
+    # `context` follows your server's IP address, so search the user's choice, defaulting to the US.
+    context = "USA"
     hits = client.find_address(query="123 Main St", context=context).hits
 
     # When the user picks another country, search again with its code.
     hits = client.find_address(query="100 Queen St W, Toronto", context="CAN").hits
 ```
 
-Each entry in `contexts` has `iso_3` (the `context` code), `iso_2`, `description` and `emoji`. `context` is the licensed country that best matches the IP address the request came from, or an empty string when none does. When the SDK runs on your server, that is your server's address, so prefer the country your user picks.
+Each entry in `contexts` has `iso_3` (the `context` code), `iso_2`, `description`, `emoji` and `rgeo`. `rgeo` says whether the API offers reverse geolocation, finding addresses near a point, in that country. Autocomplete does not use it, so a country picker can ignore it. `context` is the licensed country that best matches the IP address the request came from, or an empty string when none does. When the SDK runs on your server, that is your server's address, so prefer the country your user picks.
 
 ## Retrieve an address
 

@@ -23,7 +23,7 @@ func (c *Client) ListConfigs(ctx context.Context, key string) (*ConfigsResponse,
 | `ctx` | `context.Context` | yes | Cancels the request and sets its deadline. |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
@@ -51,7 +51,7 @@ import (
 
 func main() {
 	client := addresszen.NewClient("ak_test",
-		addresszen.WithManagementKey(os.Getenv("AZN_MANAGEMENT_KEY")))
+		addresszen.WithManagementKey(os.Getenv("ADDRESSZEN_MANAGEMENT_KEY")))
 	res, err := client.ListConfigs(context.Background(), "ak_test")
 	if err != nil {
 		log.Fatal(err)

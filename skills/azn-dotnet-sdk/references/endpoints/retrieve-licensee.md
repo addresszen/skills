@@ -24,7 +24,7 @@ Task<LicenseeResponse> RetrieveLicenseeAsync(string key, string licensee, Cancel
 | `licensee` | `string` | yes | Uniquely identifies a licensee. |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 

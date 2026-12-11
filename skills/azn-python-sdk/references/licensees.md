@@ -34,7 +34,7 @@ with AddressZen(os.environ["ADDRESSZEN_API_KEY"]) as client:
 
 Pass your key and the licensee's `sl_` key:
 
-- `update_licensee` changes the address, ZIP or postal code, allowed URLs (`whitelist`) or daily limit. The name cannot change after creation
+- `update_licensee` changes the address, ZIP or postal code, allowed URLs (`whitelist`) or daily limit. The name is fixed at creation: the API ignores a new one
 - `regenerate_licensee_key` issues a new `sl_` key and stops the old one immediately
 - `delete_licensee` cancels the licensee and stops its key. Contact us to undo it
 

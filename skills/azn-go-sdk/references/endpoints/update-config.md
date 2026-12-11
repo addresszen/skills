@@ -25,13 +25,13 @@ func (c *Client) UpdateConfig(ctx context.Context, key string, config string, bo
 | `config` | `string` | yes | User-provided configuration object name. |
 | `body` | `UpdateConfigBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
-Set these as fields of `body`, named in Studly case (`post_town` is `PostTown`). An optional field is a pointer, set with `new(value)`, or a map; nil sends nothing.
+Set these as fields of `body`, named in Studly case (`zip_plus_4_code` is `ZipPlus4Code`). An optional field is a pointer, set with `new(value)`, or a map; nil sends nothing.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -61,7 +61,7 @@ import (
 
 func main() {
 	client := addresszen.NewClient("ak_test",
-		addresszen.WithManagementKey(os.Getenv("AZN_MANAGEMENT_KEY")))
+		addresszen.WithManagementKey(os.Getenv("ADDRESSZEN_MANAGEMENT_KEY")))
 	res, err := client.UpdateConfig(context.Background(), "ak_test", "woocommerce", addresszen.UpdateConfigBody{
 		Payload: new(`{"removeOrganisation":true}`),
 	})

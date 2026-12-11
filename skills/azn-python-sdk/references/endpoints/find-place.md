@@ -31,11 +31,11 @@ from addresszen import AddressZen
 
 Call `find_place` on the `AddressZen` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 _None._
 
-## Query Parameters
+## Query parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -45,7 +45,7 @@ _None._
 | `bias_lonlat` | `str` | no | Bias search to a geospatial circle determined by an origin and radius in meters. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in meters]. Only one geospatial bias may be provided. |
 | `bias_ip` | `bool \| Literal['true'] \| str` | no | Biases search based on approximate geolocation of IP address. Set to `true` to enable. |
 
-## Response Type
+## Response type
 
 ```python
 from addresszen.types import FindPlaceResult

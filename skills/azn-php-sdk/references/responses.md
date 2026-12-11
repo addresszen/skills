@@ -12,7 +12,7 @@ echo $address['zip_plus_4_code'], PHP_EOL;   // the API's field name, same value
 
 Objects cannot be changed. Setting or unsetting an array key throws `BadMethodCallException`.
 
-## Get the raw array
+## Raw array
 
 Call `toArray()` on any response or nested object. It returns the decoded body with the API's field names, so it round-trips through `json_encode()`. Every object is also `JsonSerializable`.
 
@@ -30,7 +30,7 @@ echo json_encode($response, JSON_PRETTY_PRINT);
 
 Every class carries a PHPStan array shape for its `toArray()` form, and `AddressZen\Params` holds a shape for each method's `$params` and `$body`. PHPStan and IDEs that read array shapes check the keys you pass. `keyLogs()` is the exception: it returns the CSV as a string.
 
-## Fields with several shapes
+## Fields with more than one shape
 
 Some results come in one of several forms, and the SDK picks the class that matches. Check with `instanceof`.
 

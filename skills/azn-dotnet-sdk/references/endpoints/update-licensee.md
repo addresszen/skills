@@ -22,14 +22,14 @@ Task<LicenseeResponse> UpdateLicenseeAsync(string key, string licensee, UpdateLi
 | ---- | ---- | -------- | ----------- |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `licensee` | `string` | yes | Uniquely identifies a licensee. |
-| `body` | `UpdateLicenseeBody` | yes | The JSON request body. Fields under [Request Body](#request-body). |
+| `body` | `UpdateLicenseeBody` | yes | The JSON request body. Fields under [Request body](#request-body). |
 | `cancellationToken` | `CancellationToken` | no | Cancels the request. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 Set these on the `body` argument. Each property is the name in PascalCase, such as `PostTown` for `post_town`; required fields are constructor arguments. A property left `null` is not sent.
 

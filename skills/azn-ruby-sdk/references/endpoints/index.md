@@ -4,44 +4,44 @@ Each API operation is one method on the client, named from its operation ID and 
 
 ## Address Search
 
-- [`address_verify`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/address-verify): Verify Address
-- [`find_address`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/find-address): Find Address
-- [`retrieve_address`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/retrieve-address): Retrieve Address
+- [`address_verify`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/address-verify): Verifies an address against the USPS Coding Accuracy Support System (CASS) and returns it standardized and corrected.
+- [`find_address`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/find-address): Returns address suggestions for a partial address, ranked by relevance.
+- [`retrieve_address`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/retrieve-address): Returns the full address for an autocomplete suggestion id.
 
 ## Keys
 
-- [`key_availability`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/key-availability): Availability
-- [`key_details`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/key-details): Details
-- [`update_key_details`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/update-key-details): Update Details
-- [`key_usage`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/key-usage): Usage Stats
-- [`key_logs`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/key-logs): Logs (CSV)
+- [`key_availability`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/key-availability): Returns public information on an API Key: whether it can be used right now (`available`), the search contexts the key is licensed for (`contexts`) and the context that best matches the caller's IP address (`context`).
+- [`key_details`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/key-details): Returns private data on a key: remaining lookups, licensed datasets, usage limits, notification settings and the search contexts the key can serve.
+- [`update_key_details`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/update-key-details): Updates a key's settings and returns its private details.
+- [`key_usage`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/key-usage): Reports the number of lookups a key consumed over a date range, as a total and a daily breakdown.
+- [`key_logs`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/key-logs): Returns a CSV of the charged lookups made on a key, one row per request.
 
 ## Licensees
 
-- [`list_licensees`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/list-licensees): List
-- [`create_licensee`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/create-licensee): Create
-- [`retrieve_licensee`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/retrieve-licensee): Retrieve
-- [`delete_licensee`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/delete-licensee): Cancel
-- [`update_licensee`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/update-licensee): Update
-- [`regenerate_licensee_key`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/regenerate-licensee-key): Regenerate Key
+- [`list_licensees`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/list-licensees): Returns a key's licensees, oldest first, up to 100 per request.
+- [`create_licensee`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/create-licensee): Creates a licensee on a key and returns it with its generated `sl_` key.
+- [`retrieve_licensee`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/retrieve-licensee): Returns a licensee by its `sl_` key.
+- [`delete_licensee`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/delete-licensee): Cancels a licensee.
+- [`update_licensee`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/update-licensee): Updates a licensee's address, postcode, allowed URLs and daily limit.
+- [`regenerate_licensee_key`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/regenerate-licensee-key): Regenerates a licensee's key and returns the licensee with the new key.
 
 ## Configs
 
-- [`list_configs`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/list-configs): List
-- [`create_config`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/create-config): Create
-- [`retrieve_config`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/retrieve-config): Retrieve
-- [`delete_config`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/delete-config): Delete
-- [`update_config`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/update-config): Update
+- [`list_configs`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/list-configs): Returns every configuration stored against a key, oldest first.
+- [`create_config`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/create-config): Creates a named configuration on a key and returns it.
+- [`retrieve_config`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/retrieve-config): Returns a configuration by name.
+- [`delete_config`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/delete-config): Permanently deletes a configuration object.
+- [`update_config`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/update-config): Replaces a configuration's payload and returns the updated configuration.
 
 ## Emails
 
-- [`email_validation`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/email-validation): Email Validation
+- [`email_validation`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/email-validation): Validates an email address and reports whether it is deliverable.
 
 ## Phone Numbers
 
-- [`phone_number_validation`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/phone-number-validation): Phone Number Validation
+- [`phone_number_validation`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/phone-number-validation): Validates a phone number and returns its country, its national and international formats, and the network it was originally assigned to.
 
 ## Place Search
 
-- [`find_place`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/find-place): Find Place
-- [`resolve_place`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/resolve-place): Resolve Place
+- [`find_place`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/find-place): Returns place suggestions for a query, ranked by relevance.
+- [`resolve_place`](https://docs.addresszen.com/docs/sdks/ruby/endpoints/resolve-place): Returns the full place for a place ID taken from a `/places` suggestion.

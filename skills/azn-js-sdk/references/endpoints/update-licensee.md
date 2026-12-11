@@ -16,24 +16,24 @@ This operation needs a Management Key. Set it as `userToken` on the client, whic
 import { updateLicensee } from "@addresszen/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 | `licensee` | `string` | yes | Uniquely identifies a licensee. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 ```ts
 import type { LicenseeEditable } from "@addresszen/sdk";
 ```
 
-## Response Type
+## Response type
 
 ```ts
 import type { UpdateLicenseeResponse } from "@addresszen/sdk";
@@ -55,11 +55,11 @@ HTTP errors throw an `ApiError` with the HTTP `status` and the API error `code` 
 import { createZenClient, updateLicensee } from "@addresszen/sdk";
 
 export const example = async () => {
-  const client = createZenClient({ userToken: process.env.MANAGEMENT_KEY });
+  const client = createZenClient({ userToken: process.env.ADDRESSZEN_MANAGEMENT_KEY });
   const { data } = await updateLicensee({
     client,
     path: { key: "ak_test", licensee: "YOUR_LICENSEE_KEY" },
-    body: { name: "Updated Company" },
+    body: { whitelist: ["https://www.example.com"] },
   });
   return data;
 };

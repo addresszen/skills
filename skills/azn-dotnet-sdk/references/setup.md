@@ -20,7 +20,7 @@ using var client = new AddressZenClient("ak_test");
 Key details, usage and logs, licensees and configurations need your Management Key, which begins `uk_`. Pass it as the second argument. It grants control of your account, so keep it on your server and out of version control.
 
 ```csharp title="Management.cs"
-using var client = new AddressZenClient("ak_test", Environment.GetEnvironmentVariable("AZN_MANAGEMENT_KEY"));
+using var client = new AddressZenClient("ak_test", Environment.GetEnvironmentVariable("ADDRESSZEN_MANAGEMENT_KEY"));
 
 var details = await client.KeyDetailsAsync("ak_test");
 Console.WriteLine(details.Result.LookupsRemaining);
@@ -35,7 +35,7 @@ For anything beyond the keys, pass an `AddressZenOptions`.
 using var client = new AddressZenClient(new AddressZenOptions
 {
     ApiKey = "ak_test",
-    ManagementKey = Environment.GetEnvironmentVariable("AZN_MANAGEMENT_KEY"),
+    ManagementKey = Environment.GetEnvironmentVariable("ADDRESSZEN_MANAGEMENT_KEY"),
     UserAgent = "my-app/1.0",
 });
 ```

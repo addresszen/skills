@@ -18,17 +18,17 @@ from addresszen import AddressZen
 
 Call `create_licensee` on the `AddressZen` client. Path parameters are positional; query and body parameters are keyword-only.
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `str` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Request Body
+## Request body
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -45,7 +45,7 @@ class CreateLicenseeDaily(TypedDict):
     limit: NotRequired[float | None]
 ```
 
-## Response Type
+## Response type
 
 ```python
 from addresszen.types import CreateLicenseeResult

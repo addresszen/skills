@@ -26,16 +26,16 @@ func (c *Client) RetrieveAddress(ctx context.Context, address string, params *Re
 | `address` | `string` | yes | ID of address suggestion provided by the API to fully retrieve. |
 | `params` | `*RetrieveAddressParams` | no | Optional query parameters, or nil. Fields under [Query Parameters](#query-parameters). |
 
-## Query Parameters
+## Query parameters
 
-A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`post_town` is `PostTown`); a field left at its zero value is not sent.
+A required parameter is a method argument. Set the rest as fields of `params`, named in Studly case (`zip_plus_4_code` is `ZipPlus4Code`); a field left at its zero value is not sent.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `licensee` | `string` | no | Uniquely identifies a licensee. |
 | `filter` | `string` | no | Comma separated whitelist of address elements to return. |
 | `tags` | `string` | no | A comma separated list of tags to query over. |
-| `remove_firm` | `string` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. |
+| `remove_firm` | `bool` | no | Removes firm names from the address lines (`line_1`, `line_2`, ...). Outside the USA this covers organization and department names. Remaining lines move up. Useful when delivering to people rather than businesses. |
 
 ## Response
 

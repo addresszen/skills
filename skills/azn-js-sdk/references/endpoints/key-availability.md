@@ -20,17 +20,17 @@ See the [API reference](https://docs.addresszen.com/docs/api/key-availability) f
 import { keyAvailability } from "@addresszen/sdk";
 ```
 
-## Path Parameters
+## Path parameters
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
 | `key` | `string` | yes | The API Key. Begins `ak_`. |
 
-## Query Parameters
+## Query parameters
 
 _None._
 
-## Response Type
+## Response type
 
 ```ts
 import type { KeyAvailabilityResponse } from "@addresszen/sdk";
